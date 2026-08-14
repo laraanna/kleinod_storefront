@@ -32,13 +32,14 @@ export async function loader(args: LoaderFunctionArgs) {
  * needed to render the page. If it's unavailable, the whole page should 400 or 500 error.
  */
 async function loadCriticalData({context}: LoaderFunctionArgs) {
-  const [{collections}] = await Promise.all([
+  const [{collections}, {collection: bannerCollection}] = await Promise.all([
     context.storefront.query(FEATURED_COLLECTION_QUERY),
-    // Add other queries here, so that they are loaded in parallel
+    context.storefront.query(BANNER_COLLECTION_QUERY),
   ]);
 
   return {
     featuredCollection: collections.nodes[0],
+    bannerCollection,
   };
 }
 
@@ -67,9 +68,10 @@ export default function Homepage() {
   return (
     <div className="home--wrapper">
       <BannerLanding
-        image="https://cdn.shopify.com/s/files/1/0808/9255/9695/files/banner-saturn-signet.jpg?v=1736329216"
+        bannerCollection={data.bannerCollection}
         products={data.recommendedProducts}
-      ></BannerLanding>
+        carousel={false}
+      />
       {/* <HeroBanner
         imageSource="https://cdn.shopify.com/s/files/1/0808/9255/9695/files/product_detail_dreiklang_3.jpg?v=1764840474"
         text={t('hero.title')}
@@ -144,6 +146,26 @@ function FeaturedCollection({
     </Link>
   );
 }
+
+const BANNER_COLLECTION_QUERY = `#graphql
+  query BannerCollection($country: CountryCode, $language: LanguageCode)
+    @inContext(country: $country, language: $language) {
+    collection(handle: "banner") {
+      id
+      handle
+      title
+      description
+      descriptionHtml
+      image {
+        id
+        url
+        altText
+        width
+        height
+      }
+    }
+  }
+` as const;
 
 const FEATURED_COLLECTION_QUERY = `#graphql
   fragment FeaturedCollection on Collection {

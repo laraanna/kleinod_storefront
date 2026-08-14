@@ -282,9 +282,16 @@ export function HeaderMenu({
   );
 }
 
+function submenuItemPath(type: string, id: string) {
+  if (type === 'collection') {
+    return `/collections/${id}`;
+  }
+  return `/collections/all?${type}=${id}`;
+}
+
 // Helper function to render submenu lists
 const renderSubmenuItems = (
-  items: Array<{id: string; name: string}>,
+  items: Array<{id: string}>,
   type: string,
   onClose: () => void,
 ) => {
@@ -298,11 +305,7 @@ const renderSubmenuItems = (
             className="header-menu-link"
             end
             prefetch="intent"
-            to={
-              type === 'collection'
-                ? `/collections/${item.id}`
-                : `/collections/all?${type}=${item.id}`
-            }
+            to={submenuItemPath(type, item.id)}
             onClick={() => onClose()}
           >
             {type === 'category'
@@ -329,7 +332,7 @@ const renderMobileMenuSubMenuItems = (
             className="header-menu-link"
             end
             prefetch="intent"
-            to={`/collections/all?${type}=${item.id}` || '#'}
+            to={submenuItemPath(type, item.id)}
             onClick={() => onClose()}
           >
             {item.name}

@@ -163,6 +163,13 @@
     letter-spacing: 6%;
   }
 
+  .font-body-serif {
+    font-family: var(--font-garamond-serif);
+    font-size: var(--step-0);
+    line-height: 140%;
+    letter-spacing: 6%;
+  }
+
   .font-cta {
     font-family: var(--font-public-sans);
     font-size: var(--step-0);

@@ -8,12 +8,27 @@ import ImageSwiper from './ImageSwiper';
 import {banner} from '~/bannerData';
 import {useTranslation} from 'react-i18next';
 
+type BannerCollection = {
+  handle: string;
+  title: string;
+  description?: string | null;
+  descriptionHtml?: string | null;
+  image?: {
+    url: string;
+    altText?: string | null;
+    width?: number | null;
+    height?: number | null;
+  } | null;
+} | null;
+
 export function BannerLanding({
-  image,
+  bannerCollection,
   products,
+  carousel = false,
 }: {
-  image: string;
+  bannerCollection?: BannerCollection;
   products: Promise<RecommendedProductsQuery | null>;
+  carousel?: boolean;
 }) {
   const [isClient, setIsClient] = useState(false);
   const pinRef = useRef<HTMLDivElement>(null);
@@ -42,7 +57,7 @@ export function BannerLanding({
 
     const setupImageFadeIn = () => {
       const bannerImageElements = document.querySelectorAll<HTMLImageElement>(
-        '.banner-landing--products img, .banner-landing--wrapper .swiper-slide img',
+        '.banner-landing--products img, .banner-landing--image img',
       );
 
       bannerImageElements.forEach((img) => {
@@ -73,7 +88,7 @@ export function BannerLanding({
       clearTimeout(timeoutId);
       observer.disconnect();
       const bannerImageElements = document.querySelectorAll<HTMLImageElement>(
-        '.banner-landing--products img, .banner-landing--wrapper .swiper-slide img',
+        '.banner-landing--products img, .banner-landing--image img',
       );
       bannerImageElements.forEach((img) => {
         img.removeEventListener('load', handleImageLoad);
@@ -151,7 +166,37 @@ export function BannerLanding({
   return (
     <div ref={scrollContainerRef} className="banner-landing--wrapper">
       <div ref={pinRef} className="banner-landing--image">
-        <ImageSwiper images={banner} type="BANNER" />
+        {carousel ? (
+          <ImageSwiper images={banner} type="BANNER" />
+        ) : (
+          bannerCollection?.image && (
+            <Link
+              to={`/collections/${bannerCollection.handle}`}
+              className="relative block h-full w-full"
+            >
+              <Image
+                data={bannerCollection.image}
+                alt={bannerCollection.image.altText || bannerCollection.title}
+                aspectRatio="4/5"
+                sizes="100vw"
+                loading="eager"
+                fetchPriority="high"
+                className="relative z-0"
+              />
+              {(bannerCollection.descriptionHtml ||
+                bannerCollection.description) && (
+                <div
+                  className="banner-landing--description absolute bottom-0 left-0 z-10 flex w-full flex-col items-start gap-xs px-xl py-3xl text-white max-w-[80%]"
+                  dangerouslySetInnerHTML={{
+                    __html:
+                      bannerCollection.descriptionHtml ||
+                      `<p>${bannerCollection.description}</p>`,
+                  }}
+                />
+              )}
+            </Link>
+          )
+        )}
       </div>
 
       <Suspense fallback={<div>Loading...</div>}>

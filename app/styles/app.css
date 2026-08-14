@@ -510,7 +510,8 @@ body.top-bar-hidden .header {
 }
 
 .header.active {
-  background-color: var(--color-gallery);
+  /* background-color: var(--color-gallery); */
+  background-color: var(--color-offwhite);
 }
 
 .header.active  a{
@@ -526,7 +527,8 @@ body.top-bar-hidden .header {
   justify-content: start;
   grid-auto-columns: min-content;
   padding: 5rem 1.5rem;
-  background-color: var(--color-gallery);
+  /* background-color: var(--color-gallery); */
+  background-color: var(--color-offwhite);
   transition: top 0.3s ease-in-out;
   animation: slideDown 0.3s ease-out;
 }
@@ -1156,7 +1158,8 @@ button[name="increase-quantity"] {
   object-fit: cover;
 }
 
-.banner-landing--wrapper .swiper-slide > a > img{
+.banner-landing--wrapper .swiper-slide > a > img,
+.banner-landing--wrapper .banner-landing--image > a > img{
   height: 100%;
 }
 
@@ -1180,6 +1183,40 @@ button[name="increase-quantity"] {
 
 .banner-landing--wrapper .swiper-slide .product-item-description > p {
   text-align: left;
+}
+
+.banner-landing--description {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  width: 100%;
+}
+
+.banner-landing--description meta {
+  display: none;
+}
+
+.banner-landing--description h1 {
+  margin: 0;
+  font-family: var(--font-public-sans);
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  line-height: 150%;
+  text-transform: uppercase;
+}
+
+.banner-landing--description p,
+.banner-landing--description span {
+  margin: 0;
+  max-width: 90%;
+  font-family: var(--font-garamond-serif);
+  font-size: var(--step-0);
+  font-weight: 300;
+  line-height: 140%;
+  letter-spacing: 0.06em;
+  text-transform: none;
 }
 
 .swiper-button-prev:after, .swiper-button-next:after {
@@ -2033,7 +2070,15 @@ div[role="button"] {
   }
 }
 
-.banner-landing--wrapper .banner-landing--image > img{
+.banner-landing--wrapper .banner-landing--image > a {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.banner-landing--wrapper .banner-landing--image > img,
+.banner-landing--wrapper .banner-landing--image > a > img{
   width: 100%;
   height: 100%;
   object-fit: cover;
