@@ -7,6 +7,15 @@ import {createInstance} from 'i18next';
 import {I18nextProvider, initReactI18next} from 'react-i18next';
 import {i18n} from '~/i18n/i18n.server';
 import {i18nConfig} from '~/i18n/config';
+import de from '~/i18n/de.json';
+import en from '~/i18n/en.json';
+import fr from '~/i18n/fr.json';
+
+const allResources: Record<string, typeof de> = {
+  de,
+  en,
+  fr,
+};
 
 export default async function handleRequest(
   request: Request,
@@ -23,6 +32,11 @@ export default async function handleRequest(
     ...i18nConfig,
     lng,
     ns,
+    resources: {
+      [lng]: {
+        common: allResources[lng] || allResources.de,
+      },
+    },
   });
 
   const {nonce, header, NonceProvider} = createContentSecurityPolicy({

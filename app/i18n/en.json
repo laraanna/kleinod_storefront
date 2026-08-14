@@ -51,9 +51,22 @@
   "newsletter-modal": {
     "description": "Receive first access to Atelier Kleinods collections, inspiration and other exclusive updates."
   },
+  "newsletter-section": {
+    "title": "Stay close",
+    "description": "Be the first to know about new pieces and atelier notes.",
+    "sub-description": "Occassional letters from the worksbench, no more than once a month.",
+    "placeholder": "Your email address"
+  },
+
   "atelier-section": {
     "description": "Atelier Kleinod, a creative studio redefining jewelry and everyday objects through masterful craftsmanship. Merging tradition with innovation, the atelier revitalizes timeless artisanal techniques.",
     "cta": "TECHNIQUES & MATERIALS"
+  },
+  "about-section": {
+    "pre-title": "Founder,Kleinod",
+    "title": "Our Story",
+    "description": ["I grew up with an Austrian heritage and trained in the mastery of French savoir-faire — two traditions that still sit side by side at my workbench every day.", "I bring every piece to life myself, from design to finish — sketching, casting, setting and polishing by hand, in small runs, here in my Paris studio. I wanted Kleinod to feel less like a brand and more like something made by one pair of hands, for one person at a time."],
+    "cta": "Our Story"
   },
   "collection-filter": {
     "general": {

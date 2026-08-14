@@ -8,7 +8,9 @@ import type {
 } from 'storefrontapi.generated';
 import {BannerLanding} from 'app/components/BannerLanding';
 import {AtelierSection} from 'app/components/AtelierSection';
+import {AboutSection} from 'app/components/AboutSection';
 import {HeroBanner} from 'app/components/HeroBanner';
+import {NewsletterSection} from 'app/components/NewsletterSection';
 import {useTranslation} from 'react-i18next';
 
 export const meta: MetaFunction = () => {
@@ -74,7 +76,9 @@ export default function Homepage() {
       /> */}
 
       <CustomSection />
-      <AtelierSection />
+      <AboutSection />
+      {/* <AtelierSection /> */}
+      <NewsletterSection />
 
       {/* <RecommendedProducts products={data.recommendedProducts} /> */}
     </div>

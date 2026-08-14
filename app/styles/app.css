@@ -44,13 +44,6 @@ button[type="submit"], button.close {
   --cart-aside-summary-height: 250px;
   --grid-item-width: 450px;
   --header-height: 64px;
-  --color-mine-shaft: #2B2B2B;
-  --color-gallery: #f0f0f0;
-  --color-white: #ffffff;
-  --color-grey: #807F7F;
-  --color-light-grey: #D9D9D9;
-  --color-filter-bg: #474646;
-  --color-filter-bg-transparent: rgba(71, 70, 70, 0.8);
   --z-index-base: 1000;
   --z-index-menu: calc(var(--z-index-base) + 100);
   --z-index-menu-overlay: calc(var(--z-index-menu) - 10);
@@ -73,47 +66,16 @@ button[type="submit"], button.close {
 
 /*
 * --------------------------------------------------
-* assets/fonts
+* Fonts + base typography live in styles/tailwind.css
+* (@theme, @layer base, @layer components)
 * --------------------------------------------------
 */
 
-@font-face {
-  font-family: 'Creo Bold';
-  src: url('../assets/fonts/Creo-ExtraBold.woff2') format('woff2'),
-       url('../assets/fonts/Creo-ExtraBold.woff') format('woff');
-  /* font-weight: 400; */
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'Creo Light';
-  src: url('../assets/fonts/Creo-Light.woff2') format('woff2'),
-       url('../assets/fonts/Creo-Light.woff') format('woff');
-  /* font-weight: 700; */
-  font-style: normal;
-}
-
-
-
-.font-header {
-  font-family: 'Public Sans', sans-serif;
-  font-size: 0.8rem;
-  letter-spacing: 0.3em;
-}
-
-
-public-sans-normal, body {
-  font-family: "Public Sans", sans-serif;
-  /* font-family: "Creo Bold", sans-serif; */
-  font-optical-sizing: auto;
-  font-weight: 300;
-}
-
-.home--wrapper {
+/* .home--wrapper {
   @media (min-width: 45em) {
     padding-bottom: 150px;
   }
-}
+} */
 
 .text-sm {
   font-size: var(--fontSize-s);
@@ -417,6 +379,53 @@ aside li {
   font-size: 0.875rem;
 }
 
+/*
+* --------------------------------------------------
+* components/NewsletterSection
+* --------------------------------------------------
+*/
+
+
+
+/* .newsletter-section__input::placeholder {
+  color: var(--color-grey);
+}
+
+.newsletter-section__input:focus {
+  outline: none;
+}
+
+.newsletter-section__input:disabled {
+  cursor: not-allowed;
+}
+
+.newsletter-section__button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 20px;
+  background: var(--color-white);
+  color: var(--color-mine-shaft);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.newsletter-section__button:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.newsletter-section__button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.newsletter-section__error {
+  margin: 0.5rem 0 0;
+  color: red;
+  font-size: 0.875rem;
+}
+
 button.reset {
   border: 0;
   background: inherit;
@@ -430,7 +439,7 @@ button.reset > * {
 button.reset:not(:has(> *)) {
   height: 1.5rem;
   line-height: 1.5rem;
-}
+} */
 
 
 /*
@@ -1570,31 +1579,6 @@ a.btn-add-to-cart {
   display: inline-block;
 }
 
-
-/*
-* --------------------------------------------------
-* elfsight instagram
-* --------------------------------------------------
-*/
-
-/* #eapps-instagram-feed-1 {
-  position: relative;
-  padding: 25px;
-  @media (min-width: 45em) {
-    padding: 1rem 75px;
-  }
-} 
-
-
-.eapps-instagram-feed-title {
-  font-family: 'Public Sans', sans-serif;
-  font-weight: 300 !important;
-  text-align: left !important;
-  font-size: 14px !important;
-  @media (min-width: 45em) {
-    font-size: 24px !important;
-  }
-} */
 
 /*
 * --------------------------------------------------

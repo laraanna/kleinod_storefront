@@ -51,9 +51,22 @@
   "newsletter-modal": {
     "description": "Bénéficiez d'un accès exclusif aux nouvelles collections, à nos inspirations et aux actualités de l'Atelier Kleinod."
   },
+  "newsletter-section": {
+    "title": "Restez informé",
+    "description": "Bénéficiez d'un accès exclusif aux nouvelles collections, à nos inspirations et aux actualités de l'Atelier Kleinod."
+  },
+
   "atelier-section": {
     "description": "Atelier Kleinod, un studio créatif qui redéfinit la joaillerie et les objets du quotidien à travers un savoir-faire artisanal d'exception. Alliant tradition et innovation, l'atelier insuffle une nouvelle vie aux techniques artisanales intemporelles.",
     "cta": "TECHNIQUES & MATÉRIAUX"
+  },
+  "about-section": {
+    "title": "Notre histoire",
+    "description": [
+      "J'ai grandi avec un héritage autrichien et me suis formée à la maîtrise du savoir-faire français — deux traditions qui côtoient encore mon établi chaque jour.",
+      "Je donne vie à chaque pièce moi-même, de la conception à la finition — croquis, coulage, sertissage et polissage à la main, en petites séries, ici dans mon atelier parisien. Je voulais que Kleinod ressemble moins à une marque qu'à quelque chose créé par une seule paire de mains, pour une personne à la fois."
+    ],
+    "cta": "À propos de l'atelier"
   },
   "collection-filter": {
     "general": {

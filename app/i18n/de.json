@@ -51,9 +51,22 @@
   "newsletter-modal": {
     "description": "Erhalten Sie exklusiven Zugang zu den Kollektionen von Atelier Kleinod sowie Inspirationen und weitere Neuigkeiten."
   },
+  "newsletter-section": {
+    "title": "Bleiben Sie auf dem Laufenden",
+    "description": "Erhalten Sie exklusiven Zugang zu den Kollektionen von Atelier Kleinod sowie Inspirationen und weitere Neuigkeiten."
+  },
+
   "atelier-section": {
     "description": "Atelier Kleinod, ein Kreativstudio, das Schmuck und Alltagsgegenstände durch Handwerk neu denkt. Tradition trifft auf Innovation und lässt klassische Techniken und Gegenstände neu aufleben.",
     "cta": "TECHNIK & MATERIALIEN"
+  },
+  "about-section": {
+    "title": "Unsere Geschichte",
+    "description": [
+      "Ich bin mit österreichischer Herkunft aufgewachsen und in der Meisterschaft des französischen Savoir-faire ausgebildet — zwei Traditionen, die an meinem Werktisch jeden Tag nebeneinander stehen.",
+      "Jedes Stück entsteht bei mir selbst, vom Entwurf bis zum Finish — Skizze, Guss, Fassung und Politur von Hand, in kleinen Serien, hier in meinem Atelier in Paris. Kleinod soll sich weniger wie eine Marke anfühlen und mehr wie etwas, das von einer Hand für eine Person gemacht wird."
+    ],
+    "cta": "Über das Atelier"
   },
   "collection-filter": {
     "general": {

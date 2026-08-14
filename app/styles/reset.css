@@ -15,12 +15,12 @@ body {
   padding: 0;
 }
 
-h1,
+/* h1,
 h2,
 p {
   margin: 0;
   padding: 0;
-}
+} */
 
 h1 {
   font-size: 1.6rem;
@@ -47,10 +47,10 @@ h5 {
   margin-top: 0.5rem;
 }
 
-p {
+/* p {
   font-size: 1rem;
   line-height: 1.4;
-}
+} */
 
 a {
   color: #000;
@@ -95,21 +95,37 @@ fieldset {
   /* padding: 1rem; */
 }
 
-form {
-  max-width: 100%;
-  @media (min-width: 768px) {
-    max-width: 400px;
-  }
+
+input,
+textarea,
+select,
+button {
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
-input {
-  position: relative;
-  border-radius: 4px;
-  border: 1px solid rgba(255,255,255,0.4);
-  font-size: 1rem;
-  margin-bottom: 0.5rem; 
-  margin-top: 0.25rem;
-  padding: 0.5rem;
+input:focus,
+input:active,
+input:focus-visible,
+textarea:focus,
+textarea:active,
+textarea:focus-visible,
+select:focus,
+select:active,
+select:focus-visible,
+button:focus,
+button:active,
+button:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px transparent inset;
+  transition: background-color 9999s ease-in-out 0s;
 }
 
 legend {
