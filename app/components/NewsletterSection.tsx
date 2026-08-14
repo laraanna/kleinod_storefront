@@ -42,7 +42,7 @@ export function NewsletterSection() {
           <p className="font-pre-title text-lightgrey">
             {t('newsletter-section.title')}
           </p>
-          <p className="font-header-2-regular">
+          <p className="font-header-2-regular-large">
             {t('newsletter-section.description')}
           </p>
           <p className="font-body-regular text-lightgrey">

@@ -9,6 +9,20 @@
   "top-bar": {
     "text": "Prenez rendez-vous privé pour découvrir la collection."
   },
+  "statement-section": {
+    "name": "Kleinod [ˈklaɪ̯noːt]",
+    "line-1": "Un petit <italic>trésor précieux</italic>",
+    "line-2": "un joyau de <italic>grande valeur personnelle</italic>"
+  },
+  "image-overlay-section": {
+    "text": "Fait <italic>à la main</italic>, chaque pièce.",
+    "alt": "Bijoux Kleinod"
+  },
+  "image-overlay-drawing": {
+    "text": "Du dessin au design",
+    "cta": "Processus",
+    "alt": "Dessins de bijoux"
+  },
   "hero": {
     "title": "Objets de vie,",
     "splitWord": "portés de main"

@@ -9,6 +9,20 @@
   "top-bar": {
     "text": "Vereinbaren Sie einen privaten Termin, um die Kollektion zu entdecken."
   },
+  "statement-section": {
+    "name": "Kleinod [ˈklaɪ̯noːt]",
+    "line-1": "Ein kleines, <italic>kostbares Kleinod</italic>",
+    "line-2": "ein Schmuckstück von <italic>tiefem persönlichem Wert</italic>"
+  },
+  "image-overlay-section": {
+    "text": "Von <italic>Hand</italic> gemacht, jedes Stück.",
+    "alt": "Kleinod Schmuck"
+  },
+  "image-overlay-drawing": {
+    "text": "Von der Zeichnung zum Entwurf",
+    "cta": "Prozess",
+    "alt": "Schmuckzeichnungen"
+  },
   "hero": {
     "title": "Zeitlose Erbstücke für die Ewigkeit",
     "splitWord": "Erbstücke"

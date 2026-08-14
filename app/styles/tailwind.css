@@ -14,7 +14,7 @@
   --color-light-grey: #d9d9d9;
   --color-filter-bg: #474646;
   --color-filter-bg-transparent: rgba(71, 70, 70, 0.8);
-  --color-bg-black: #1A1A17;
+  --color-bg-black: #1C1C1C;
   --color-fake-black: #2B2B2B;
   --color-lightgrey: #828282;
   --color-offwhite: #EBE9E2;
@@ -93,6 +93,8 @@
   --spacing-m-6xl: clamp(1.125rem, -4.7045rem + 25.9091vw, 22.5rem);
   --spacing-m-l: clamp(1.125rem, 0.8182rem + 1.3636vw, 2.25rem);
   --spacing-l-3xl: clamp(1.5rem, 0.0682rem + 6.3636vw, 6.75rem);
+  --spacing-3xl-5xl: clamp(4.5rem, 1.125rem + 15vw, 16.875rem);
+
 
 }
 
@@ -150,7 +152,23 @@
 
   .font-header-2-regular {
     font-family: var(--font-garamond-serif);
+    font-size: var(--step-5);
+    font-weight: 300;
+    line-height: 120%;
+    letter-spacing: 5%;
+  }
+
+  .font-header-2-regular-large {
+    font-family: var(--font-garamond-serif);
     font-size: var(--step-6);
+    font-weight: 300;
+    line-height: 120%;
+    letter-spacing: 5%;
+  }
+
+  .font-header-regular {
+    font-family: var(--font-public-sans);
+    font-size: var(--step-5);
     font-weight: 300;
     line-height: 120%;
     letter-spacing: 5%;

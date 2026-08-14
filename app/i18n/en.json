@@ -9,6 +9,20 @@
   "top-bar": {
     "text": "Book a private appointment to discover the collection."
   },
+  "statement-section": {
+    "name": "Kleinod [ˈklaɪ̯noːt]",
+    "line-1": "A small, <italic>precious treasure</italic>",
+    "line-2": "a jewel of <italic>deep personal value</italic>"
+  },
+  "image-overlay-section": {
+    "text": "Made <italic>by hand</italic>, every piece.",
+    "alt": "Kleinod jewelry"
+  },
+  "image-overlay-drawing": {
+    "text": "From drawing to design",
+    "cta": "The Process",
+    "alt": "Jewelry drawings"
+  },
   "hero": {
     "title": "Modern heirlooms",
     "splitWord": "for everyday wear"

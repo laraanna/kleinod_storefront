@@ -11,6 +11,8 @@ import {AtelierSection} from 'app/components/AtelierSection';
 import {AboutSection} from 'app/components/AboutSection';
 import {HeroBanner} from 'app/components/HeroBanner';
 import {NewsletterSection} from 'app/components/NewsletterSection';
+import {StatementSection} from 'app/components/StatementSection';
+import {ImageOverlaySection} from 'app/components/ImageOverlaySection';
 import {useTranslation} from 'react-i18next';
 
 export const meta: MetaFunction = () => {
@@ -64,6 +66,7 @@ function loadDeferredData({context}: LoaderFunctionArgs) {
 
 export default function Homepage() {
   const data = useLoaderData<typeof loader>();
+  const {t} = useTranslation();
 
   return (
     <div className="home--wrapper">
@@ -72,14 +75,20 @@ export default function Homepage() {
         products={data.recommendedProducts}
         carousel={false}
       />
-      {/* <HeroBanner
-        imageSource="https://cdn.shopify.com/s/files/1/0808/9255/9695/files/product_detail_dreiklang_3.jpg?v=1764840474"
-        text={t('hero.title')}
-      /> */}
-
-      <CustomSection />
+      <StatementSection />
+      <ImageOverlaySection
+        src="https://cdn.shopify.com/s/files/1/0808/9255/9695/files/overlay_image_drawer.jpg?v=1786724855"
+        text={t('image-overlay-section.text')}
+        alt={t('image-overlay-section.alt')}
+      />
       <AboutSection />
-      {/* <AtelierSection /> */}
+      <ImageOverlaySection
+        src="https://cdn.shopify.com/s/files/1/0808/9255/9695/files/overlay_image_drawings.jpg?v=1786725772"
+        text={t('image-overlay-drawing.text')}
+        alt={t('image-overlay-drawing.alt')}
+        cta={t('image-overlay-drawing.cta')}
+      />
+      <CustomSection />
       <NewsletterSection />
 
       {/* <RecommendedProducts products={data.recommendedProducts} /> */}
