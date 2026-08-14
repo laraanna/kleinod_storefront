@@ -4,7 +4,6 @@ export const categories = [
   {id: 'bracelets'},
   {id: 'earrings'},
   {id: 'objects'},
-  {id: 'wedding'},
 ];
 
 export const materials = [
@@ -13,4 +12,12 @@ export const materials = [
   {id: 'diamonds'},
   {id: 'sapphire'},
   {id: 'tigersEye'},
+];
+
+export const collections = [
+  {id: 'signature'},
+  {id: 'lovers'},
+  {id: 'evi'},
+  {id: 'nubes'},
+  {id: 'echo'},
 ];

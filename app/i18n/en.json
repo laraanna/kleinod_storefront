@@ -3,8 +3,11 @@
     "discover": "Discover"
   },
   "header": {
-    "discover-all-designs": "Discover All Designs",
+    "see-all": "See all",
     "cart": "Cart"
+  },
+  "top-bar": {
+    "text": "Book a private appointment to discover the collection."
   },
   "hero": {
     "title": "Modern heirlooms",
@@ -74,7 +77,8 @@
       "clear-all": "Clear all",
       "sort-by": "Sort by",
       "category": "Category",
-      "material": "Material"
+      "material": "Material",
+      "collection": "Collection"
     },
     "filters": {
       "categories": {
@@ -93,6 +97,13 @@
         "sapphire": "Sapphire",
         "tigersEye": "Tiger's Eye",
         "all-materials": "All Materials"
+      },
+      "collections": {
+        "signature": "Signature",
+        "lovers": "Lovers",
+        "evi": "Evi",
+        "nubes": "Nubes",
+        "echo": "Echo"
       },
       "sortby": {
         "title": "Title",

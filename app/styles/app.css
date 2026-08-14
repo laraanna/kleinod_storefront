@@ -15,13 +15,10 @@
 
 body > main {
   margin: 0;
-  /* Account for top bar and header */
-  /* padding-top: calc(var(--header-height) + 2.5rem);  */
-  padding-top: var(--header-height);
+  padding-top: calc(var(--header-height) + var(--top-bar-height));
   transition: padding-top 0.3s ease-in-out;
 }
 
-/* When top bar is hidden, reduce main padding */
 body.top-bar-hidden main {
   padding-top: var(--header-height);
 }
@@ -44,6 +41,7 @@ button[type="submit"], button.close {
   --cart-aside-summary-height: 250px;
   --grid-item-width: 450px;
   --header-height: 64px;
+  --top-bar-height: 1.9rem;
   --z-index-base: 1000;
   --z-index-menu: calc(var(--z-index-base) + 100);
   --z-index-menu-overlay: calc(var(--z-index-menu) - 10);
@@ -472,50 +470,6 @@ button.reset:not(:has(> *)) {
   z-index: var(--z-index-menu) !important;
 }
 
-.top-bar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  background-color: #000000;
-  color: var(--color-white);
-  text-align: center;
-  padding: 0.4rem 1rem;
-  letter-spacing: 0.1em;
-  /* text-transform: uppercase; */
-  z-index: 1300;
-  transform: translateY(0);
-  transition: transform 0.3s ease-in-out;
-}
-
-
-.top-bar--visible {
-  transform: translateY(0);
-}
-
-.top-bar--hidden {
-  transform: translateY(-100%);
-}
-
-.top-bar__text {
-  margin: 0;
-  font-family: 'Public Sans', sans-serif;
-  font-size: 11px;
-  @media (min-width: 45em) {
-    font-size: 12px;
-  }
-}
-
-.top-bar__link {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.top-bar__link:hover {
-  opacity: 0.8;
-}
-
 .header {
   z-index: 1200 !important;
 }
@@ -538,9 +492,7 @@ button.reset:not(:has(> *)) {
   position: fixed;
   width: 100vw;
   height: var(--header-height);
-  top: 0;
-  /* Position below top bar */
-  /* top: 1.9rem;  */
+  top: var(--top-bar-height);
   padding: 1.3rem 1.5rem;
   align-items: center;
   text-transform: uppercase;
@@ -569,9 +521,7 @@ body.top-bar-hidden .header {
   display: grid;
   position: fixed;
   width: 100vw;
-  /* Position below header and top bar */
-  /* top: calc(var(--header-height) + 1.9rem);  */
-  top: var(--header-height);
+  top: calc(var(--header-height) + var(--top-bar-height));
   grid-auto-flow: column;
   justify-content: start;
   grid-auto-columns: min-content;

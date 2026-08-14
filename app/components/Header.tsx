@@ -8,7 +8,7 @@ import {
 } from '@shopify/hydrogen';
 import type {HeaderQuery, CartApiQueryFragment} from 'storefrontapi.generated';
 import {useAside} from '~/components/Aside';
-import {categories, materials} from '~/filterData';
+import {categories, collections} from '~/filterData';
 import useMediaQuery from '../helper/matchMedia';
 import {LanguageSelector} from './LanguageSelector';
 import {useTranslation} from 'react-i18next';
@@ -256,7 +256,7 @@ export function HeaderMenu({
               {renderSubmenuItems(categories, 'category', () =>
                 setActiveSubmenu(null),
               )}
-              {renderSubmenuItems(materials, 'material', () =>
+              {renderSubmenuItems(collections, 'collection', () =>
                 setActiveSubmenu(null),
               )}
             </div>
@@ -298,12 +298,16 @@ const renderSubmenuItems = (
             className="header-menu-link"
             end
             prefetch="intent"
-            to={`/collections/all?${type}=${item.id}` || '#'}
+            to={
+              type === 'collection'
+                ? `/collections/${item.id}`
+                : `/collections/all?${type}=${item.id}`
+            }
             onClick={() => onClose()}
           >
             {type === 'category'
               ? t(`collection-filter.filters.categories.${item.id}`)
-              : t(`collection-filter.filters.materials.${item.id}`)}
+              : t(`collection-filter.filters.collections.${item.id}`)}
           </NavLink>
         </div>
       ))}
@@ -346,10 +350,8 @@ export function Submenu({
   const {t} = useTranslation();
   return (
     <div className="submenu">
-      {/* Render categories */}
       {renderSubmenuItems(categories, 'category', onClose)}
-      {/* Render materials */}
-      {renderSubmenuItems(materials, 'material', onClose)}
+      {renderSubmenuItems(collections, 'collection', onClose)}
 
       <div className="submenu-list">
         <NavLink
@@ -359,7 +361,7 @@ export function Submenu({
           to="/collections/all"
           onClick={() => onClose()}
         >
-          {t('header.discover-all-designs')}
+          {t('header.see-all')}
         </NavLink>
       </div>
     </div>

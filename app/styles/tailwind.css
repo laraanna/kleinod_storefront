@@ -48,6 +48,18 @@
   --step-5: clamp(1.3515rem, 0.9567rem + 1.755vw, 2.7994rem);
   --step-6: clamp(1.5205rem, 1.019rem + 2.2288vw, 3.3592rem);
 
+  /* Font-size utilities: text-step-n2, text-step-0, text-step-6, … */
+  --text-step-n3: var(--step--3);
+  --text-step-n2: var(--step--2);
+  --text-step-n1: var(--step--1);
+  --text-step-0: var(--step-0);
+  --text-step-1: var(--step-1);
+  --text-step-2: var(--step-2);
+  --text-step-3: var(--step-3);
+  --text-step-4: var(--step-4);
+  --text-step-5: var(--step-5);
+  --text-step-6: var(--step-6);
+
 
 
   --spacing-3xs: clamp(0.1875rem, 0.1534rem + 0.1515vw, 0.3125rem);
@@ -121,6 +133,15 @@
   .font-pre-title {
     font-family: var(--font-public-sans);
     font-size: var(--step--1);
+    font-weight: 500;
+    letter-spacing: 30%;
+    line-height: 150%;
+    text-transform: uppercase;
+  }
+
+  .font-pre-title-small {
+    font-family: var(--font-public-sans);
+    font-size: var(--step--2);
     font-weight: 500;
     letter-spacing: 30%;
     line-height: 150%;

@@ -3,8 +3,11 @@
     "discover": "Découvrir"
   },
   "header": {
-    "discover-all-designs": "Toutes les créations",
+    "see-all": "Tout voir",
     "cart": "Panier"
+  },
+  "top-bar": {
+    "text": "Prenez rendez-vous privé pour découvrir la collection."
   },
   "hero": {
     "title": "Objets de vie,",
@@ -74,7 +77,8 @@
       "clear-all": "Effacer tout",
       "sort-by": "Trier par",
       "category": "Catégorie",
-      "material": "Matériau"
+      "material": "Matériau",
+      "collection": "Collection"
     },
     "filters": {
       "categories": {
@@ -93,6 +97,13 @@
         "sapphire": "Saphir",
         "tigersEye": "Œil de Tigre",
         "all-materials": "Tous les matériaux"
+      },
+      "collections": {
+        "signature": "Signature",
+        "lovers": "Lovers",
+        "evi": "Evi",
+        "nubes": "Nubes",
+        "echo": "Echo"
       },
       "sortby": {
         "title": "Titre",

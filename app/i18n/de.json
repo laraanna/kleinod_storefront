@@ -3,8 +3,11 @@
     "discover": "Entdecke"
   },
   "header": {
-    "discover-all-designs": "Alle Designs entdecken",
+    "see-all": "Alle ansehen",
     "cart": "Warenkorb"
+  },
+  "top-bar": {
+    "text": "Vereinbaren Sie einen privaten Termin, um die Kollektion zu entdecken."
   },
   "hero": {
     "title": "Zeitlose Erbstücke für die Ewigkeit",
@@ -74,7 +77,8 @@
       "clear-all": "Alle löschen",
       "sort-by": "Sortieren",
       "category": "Kategorie",
-      "material": "Material"
+      "material": "Material",
+      "collection": "Kollektion"
     },
     "filters": {
       "categories": {
@@ -93,6 +97,13 @@
         "sapphire": "Saphir",
         "tigersEye": "Tigerauge",
         "all-materials": "Alle Materialien"
+      },
+      "collections": {
+        "signature": "Signature",
+        "lovers": "Lovers",
+        "evi": "Evi",
+        "nubes": "Nubes",
+        "echo": "Echo"
       },
       "sortby": {
         "title": "Titel",
