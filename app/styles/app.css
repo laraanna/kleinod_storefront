@@ -24,7 +24,8 @@ body.top-bar-hidden main {
 }
 
 body {
-  background-color: var(--color-mine-shaft);
+  /* background-color: var(--color-mine-shaft); */
+  background-color: var(--color-bg-black);
   color: var(--color-white);
 }
 
@@ -1489,6 +1490,37 @@ a.btn-add-to-cart {
   /* height: 60vh; */
 }
 
+.product-highlight .product--relatedProducts-container {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+.product-highlight .related-product {
+  flex: 0 0 calc((100% - 20px) / 2.5);
+  max-width: calc((100% - 20px) / 2.5);
+}
+
+.product-highlight .related-product img {
+  /* width: 100% !important; */
+  height: auto;
+}
+
+.product-highlight .related-product > div > img {
+  opacity: 1;
+  height: auto;
+}
+
+@media (min-width: 45em) {
+  .product-highlight .related-product {
+    flex: 0 0 calc(33.333% - 7px);
+    max-width: calc(33.333% - 7px);
+  }
+}
+
 .product--relatedProducts > h3 {
   font-size: 1.2rem;
   letter-spacing: 0.2rem;
@@ -1511,7 +1543,7 @@ a.btn-add-to-cart {
   cursor: pointer;
 }
 
-.related-product img {
+.related-product > a img {
   height: 100%;
   width: auto !important;
   object-fit: cover;

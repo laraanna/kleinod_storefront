@@ -13,6 +13,10 @@ import {HeroBanner} from 'app/components/HeroBanner';
 import {NewsletterSection} from 'app/components/NewsletterSection';
 import {StatementSection} from 'app/components/StatementSection';
 import {ImageOverlaySection} from 'app/components/ImageOverlaySection';
+import {
+  ProductHighlight,
+  HIGHLIGHT_COLLECTION_QUERY,
+} from 'app/components/ProductHighlight';
 import {useTranslation} from 'react-i18next';
 
 export const meta: MetaFunction = () => {
@@ -34,14 +38,20 @@ export async function loader(args: LoaderFunctionArgs) {
  * needed to render the page. If it's unavailable, the whole page should 400 or 500 error.
  */
 async function loadCriticalData({context}: LoaderFunctionArgs) {
-  const [{collections}, {collection: bannerCollection}] = await Promise.all([
+  const [
+    {collections},
+    {collection: bannerCollection},
+    {collection: highlightCollection},
+  ] = await Promise.all([
     context.storefront.query(FEATURED_COLLECTION_QUERY),
     context.storefront.query(BANNER_COLLECTION_QUERY),
+    context.storefront.query(HIGHLIGHT_COLLECTION_QUERY),
   ]);
 
   return {
     featuredCollection: collections.nodes[0],
     bannerCollection,
+    highlightCollection,
   };
 }
 
@@ -82,13 +92,30 @@ export default function Homepage() {
         alt={t('image-overlay-section.alt')}
       />
       <AboutSection />
+      <ProductHighlight products={data.highlightCollection?.products.nodes} />
       <ImageOverlaySection
         src="https://cdn.shopify.com/s/files/1/0808/9255/9695/files/overlay_image_drawings.jpg?v=1786725772"
         text={t('image-overlay-drawing.text')}
         alt={t('image-overlay-drawing.alt')}
         cta={t('image-overlay-drawing.cta')}
       />
-      <CustomSection />
+      {/* <CustomSection /> */}
+      <ImageOverlaySection
+        items={[
+          {
+            src: 'https://cdn.shopify.com/s/files/1/0808/9255/9695/files/overlay_image_custom_work.jpg?v=1786799006',
+            text: t('image-overlay-custom-work.text'),
+            alt: t('image-overlay-custom-work.alt'),
+            cta: t('image-overlay-custom-work.cta'),
+          },
+          {
+            src: 'https://cdn.shopify.com/s/files/1/0808/9255/9695/files/overlay_image_showroom.jpg?v=1786799007',
+            text: t('image-overlay-showroom.text'),
+            alt: t('image-overlay-showroom.alt'),
+            cta: t('image-overlay-showroom.cta'),
+          },
+        ]}
+      />
       <NewsletterSection />
 
       {/* <RecommendedProducts products={data.recommendedProducts} /> */}

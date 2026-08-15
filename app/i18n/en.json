@@ -23,6 +23,16 @@
     "cta": "The Process",
     "alt": "Jewelry drawings"
   },
+  "image-overlay-custom-work": {
+    "text": "Custom Work",
+    "alt": "Custom Work",
+    "cta": "Make Appointment"
+  },
+  "image-overlay-showroom": {
+    "text": "The Showroom",
+    "alt": "The Showroom",
+    "cta": "Visit Us"
+  },
   "hero": {
     "title": "Modern heirlooms",
     "splitWord": "for everyday wear"
