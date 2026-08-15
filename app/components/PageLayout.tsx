@@ -17,7 +17,8 @@ import {
   SearchFormPredictive,
 } from '~/components/SearchFormPredictive';
 import {SearchResultsPredictive} from '~/components/SearchResultsPredictive';
-import {NewsletterModal} from '~/components/NewsletterModal';
+// import {NewsletterModal} from '~/components/NewsletterModal';
+import {ContactModal} from '~/components/ContactModal';
 import {TopBar} from '~/components/TopBar';
 
 interface PageLayoutProps {
@@ -59,7 +60,8 @@ export function PageLayout({
         header={header}
         publicStoreDomain={publicStoreDomain}
       />
-      <NewsletterModal />
+      {/* <NewsletterModal /> */}
+      <ContactModal />
     </Aside.Provider>
   );
 }

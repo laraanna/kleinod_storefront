@@ -9,6 +9,10 @@
   "top-bar": {
     "text": "Book a private appointment to discover the collection."
   },
+  "contact-modal": {
+    "title": "Schedule a private video appointment",
+    "close": "Close"
+  },
   "statement-section": {
     "name": "Kleinod [ˈklaɪ̯noːt]",
     "line-1": "A small, <italic>precious treasure</italic>",

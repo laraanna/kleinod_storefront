@@ -9,6 +9,10 @@
   "top-bar": {
     "text": "Prenez rendez-vous privé pour découvrir la collection."
   },
+  "contact-modal": {
+    "title": "Prendre rendez-vous vidéo privé",
+    "close": "Fermer"
+  },
   "statement-section": {
     "name": "Kleinod [ˈklaɪ̯noːt]",
     "line-1": "Un petit <italic>trésor précieux</italic>",

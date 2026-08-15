@@ -9,6 +9,10 @@
   "top-bar": {
     "text": "Vereinbaren Sie einen privaten Termin, um die Kollektion zu entdecken."
   },
+  "contact-modal": {
+    "title": "Privaten Video-Termin vereinbaren",
+    "close": "Schließen"
+  },
   "statement-section": {
     "name": "Kleinod [ˈklaɪ̯noːt]",
     "line-1": "Ein kleines, <italic>kostbares Kleinod</italic>",

@@ -42,7 +42,7 @@ button[type="submit"], button.close {
   --cart-aside-summary-height: 250px;
   --grid-item-width: 450px;
   --header-height: 64px;
-  --top-bar-height: 1.9rem;
+  --top-bar-height: 2.5rem;
   --z-index-base: 1000;
   --z-index-menu: calc(var(--z-index-base) + 100);
   --z-index-menu-overlay: calc(var(--z-index-menu) - 10);
@@ -494,7 +494,7 @@ button.reset:not(:has(> *)) {
   width: 100vw;
   height: var(--header-height);
   top: var(--top-bar-height);
-  padding: 1.3rem 1.5rem;
+  padding: 0.3rem 1.5rem;
   align-items: center;
   text-transform: uppercase;
   transition: top 0.3s ease-in-out;
