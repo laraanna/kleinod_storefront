@@ -46,6 +46,27 @@
       ],
       "cta": "Prendre rendez-vous",
       "alt": "Rendez-vous atelier Paris"
+    },
+    "includes": {
+      "title": "Ce qu'un rendez-vous privé comprend",
+      "note": "Les rendez-vous durent généralement 30 à 45 minutes, sont gratuits, et une confirmation avec tous les détails suit par e-mail.",
+      "items": {
+        "collection": {
+          "title": "Collection",
+          "description": "Voir et essayer les pièces de près, comprendre les matériaux, les proportions et la façon dont chaque création se porte.",
+          "alt": "Aperçu de la collection"
+        },
+        "guidance": {
+          "title": "Accompagnement",
+          "description": "Un échange personnel avec Lara pour explorer ce qui résonne — pour vous ou pour offrir.",
+          "alt": "Accompagnement personnel"
+        },
+        "bespoke": {
+          "title": "Sur-mesure",
+          "description": "Discuter d'idées personnalisées, des délais et du processus d'une pièce réalisée pour vous.",
+          "alt": "Discussion sur-mesure"
+        }
+      }
     }
   },
   "statement-section": {

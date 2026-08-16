@@ -46,6 +46,27 @@
       ],
       "cta": "Termin vereinbaren",
       "alt": "Termin im Atelier Paris"
+    },
+    "includes": {
+      "title": "Was ein privater Termin beinhaltet",
+      "note": "Termine dauern in der Regel 30–45 Minuten, sind kostenfrei und eine Bestätigung mit allen Details folgt per E-Mail.",
+      "items": {
+        "collection": {
+          "title": "Kollektion",
+          "description": "Stücke aus der Nähe sehen und anprobieren, Materialien, Proportionen und die Wirkung am Körper verstehen.",
+          "alt": "Kollektionsübersicht"
+        },
+        "guidance": {
+          "title": "Begleitung",
+          "description": "Ein persönliches Gespräch mit Lara, um zu entdecken, was berührt — für Sie selbst oder als Geschenk.",
+          "alt": "Persönliche Begleitung"
+        },
+        "bespoke": {
+          "title": "Maßanfertigung",
+          "description": "Ideen, Zeitrahmen und den Ablauf einer individuellen Anfertigung besprechen.",
+          "alt": "Gespräch zur Maßanfertigung"
+        }
+      }
     }
   },
   "statement-section": {

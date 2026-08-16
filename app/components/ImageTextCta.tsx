@@ -61,13 +61,7 @@ export function ImageTextCta({
           className="font-pre-title-small inline-flex items-center gap-xs-2xs border-1 border-fake-black p-s text-fake-black"
         >
           {cta}
-          <img
-            src={ctaArrow}
-            alt=""
-            width={23}
-            height={4}
-            aria-hidden="true"
-          />
+          <img src={ctaArrow} alt="" width={23} height={4} aria-hidden="true" />
         </Link>
       </div>
     </section>

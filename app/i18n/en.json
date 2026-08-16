@@ -39,6 +39,27 @@
       "description": ["Visit Lara at the Paris atelier for a private introduction to the collection.","Location to be shared before meeting."],
       "cta": "Make Appointment",
       "alt": "Paris showroom appointment"
+    },
+    "includes": {
+      "title": "What a private appointment includes",
+      "note": "Appointments typically run 30–45 minutes, are free of charge and a confirmation with all details follows by email.",
+      "items": {
+        "collection": {
+          "title": "Discover the Collection",
+          "description": "See and hold the full collection in person, including pieces not shown online, and get a real sense of scale, weight and finish.",
+          "alt": "Collection overview"
+        },
+        "guidance": {
+          "title": "Explore and Try-on",
+          "description": "Try pieces on with Lara, layer chains, compare metals side by side, and see what actually sits right against your skin and style.",
+          "alt": "Personal guidance"
+        },
+        "bespoke": {
+          "title": "Discuss a Custom Piece",
+          "description": "Bring a reference, a stone, or just an idea. We'll talk through what's possible and whether something bespoke makes sense for you.",
+          "alt": "Bespoke discussion"
+        }
+      }
     }
   },
   "statement-section": {
