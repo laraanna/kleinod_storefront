@@ -5,6 +5,7 @@ import {NewsletterSection} from '~/components/NewsletterSection';
 import {TextHeader} from '~/components/TextHeader';
 import {ImageTextCta} from '~/components/ImageTextCta';
 import {ImageCardGrid} from '~/components/ImageCardGrid';
+import {ImageAccordionSplit} from '~/components/ImageAccordionSplit';
 
 export const meta: MetaFunction = () => {
   return [{title: 'Atelier Kleinod | Appointment'}];
@@ -12,6 +13,10 @@ export const meta: MetaFunction = () => {
 
 export default function Appointment() {
   const {t} = useTranslation();
+  const faqItems = t('appointment.faq.items', {returnObjects: true}) as Array<{
+    'pre-title': string;
+    description: string;
+  }>;
 
   return (
     <div className="bg-offwhite">
@@ -91,6 +96,19 @@ export default function Appointment() {
           ]}
         />
       </div>
+      <ImageAccordionSplit
+        src="https://cdn.shopify.com/s/files/1/0808/9255/9695/files/analog_atelier.jpg?v=1786906862"
+        alt={t('appointment.faq.alt')}
+        title={t('appointment.faq.title')}
+        items={
+          Array.isArray(faqItems)
+            ? faqItems.map((item) => ({
+                preTitle: item['pre-title'],
+                description: item.description,
+              }))
+            : []
+        }
+      />
       <ImageOverlaySection
         src="https://cdn.shopify.com/s/files/1/0808/9255/9695/files/overlay_image_drawings.jpg?v=1786725772"
         text={t('image-overlay-drawing.text')}

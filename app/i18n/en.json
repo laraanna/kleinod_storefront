@@ -60,6 +60,32 @@
           "alt": "Bespoke discussion"
         }
       }
+    },
+    "faq": {
+      "title": "Questions",
+      "alt": "Appointment details",
+      "items": [
+        {
+          "pre-title": "Is there a cost to the appointment?",
+          "description": "There is no charge to visit us, in either city or online. An appointment is simply time set aside to see the collection properly — nothing more is expected of you."
+        },
+        {
+          "pre-title": "How long does an appointment take?",
+          "description": "An hour, usually. Long enough to see the collection unhurried, try pieces on, and talk without watching the clock."
+        },
+        {
+          "pre-title": "Can I bring someone with me?",
+          "description": "You're welcome to bring someone with you — a partner, a friend, whoever you'd like beside you. Let us know beforehand, so there's room enough for everyone."
+        },
+        {
+          "pre-title": "What happens on a video consultation?",
+          "description": "A call with Lara, one on one. She'll show you pieces up close on screen, talk through material and fit, and send photographs afterward for anything you'd like to sit with a little longer."
+        },
+        {
+          "pre-title": "I'd like a custom piece, should I book an appointment first?",
+          "description": "Most begin this way — with a conversation, not a brief. Bring a reference, a stone, an idea only half-formed. We'll talk through what it could become."
+        }
+      ]
     }
   },
   "statement-section": {

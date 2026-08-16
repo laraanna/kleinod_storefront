@@ -67,6 +67,32 @@
           "alt": "Discussion sur-mesure"
         }
       }
+    },
+    "faq": {
+      "title": "Bon à savoir",
+      "alt": "Détails du rendez-vous",
+      "items": [
+        {
+          "pre-title": "Combien de temps dure un rendez-vous ?",
+          "description": "Les rendez-vous durent généralement 30 à 45 minutes, pour regarder les pièces, poser vos questions et parler des prochaines étapes."
+        },
+        {
+          "pre-title": "Y a-t-il des frais ?",
+          "description": "Les rendez-vous privés sont gratuits. Une confirmation avec tous les détails suit par e-mail."
+        },
+        {
+          "pre-title": "Que dois-je préparer ?",
+          "description": "Apportez vos références, mesures ou questions — ou venez simplement découvrir la collection."
+        },
+        {
+          "pre-title": "Puis-je venir accompagné·e ?",
+          "description": "Oui. Partenaires, ami·es ou famille sont les bienvenu·es au showroom ou en visioconférence."
+        },
+        {
+          "pre-title": "Comment reporter un rendez-vous ?",
+          "description": "Utilisez le lien de votre e-mail de confirmation, ou écrivez à hello@kleinod-atelier.com — nous trouverons un autre créneau."
+        }
+      ]
     }
   },
   "statement-section": {

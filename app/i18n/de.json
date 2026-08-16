@@ -67,6 +67,32 @@
           "alt": "Gespräch zur Maßanfertigung"
         }
       }
+    },
+    "faq": {
+      "title": "Gut zu wissen",
+      "alt": "Termindetails",
+      "items": [
+        {
+          "pre-title": "Wie lange dauert ein Termin?",
+          "description": "Termine dauern in der Regel 30–45 Minuten — Zeit, Stücke anzusehen, Fragen zu stellen und nächste Schritte zu besprechen."
+        },
+        {
+          "pre-title": "Gibt es Kosten?",
+          "description": "Private Termine sind kostenfrei. Eine Bestätigung mit allen Details folgt per E-Mail."
+        },
+        {
+          "pre-title": "Was sollte ich vorbereiten?",
+          "description": "Bringen Sie gerne Referenzen, Maße oder Fragen mit — oder kommen Sie einfach offen, die Kollektion zu entdecken."
+        },
+        {
+          "pre-title": "Kann ich jemanden mitbringen?",
+          "description": "Ja. Partner, Freunde oder Familie sind im Showroom oder beim Videoanruf willkommen."
+        },
+        {
+          "pre-title": "Wie kann ich umbuchen?",
+          "description": "Nutzen Sie den Link in Ihrer Bestätigungs-E-Mail oder schreiben Sie an hello@kleinod-atelier.com — wir finden einen anderen Termin."
+        }
+      ]
     }
   },
   "statement-section": {
