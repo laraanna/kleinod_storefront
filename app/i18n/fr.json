@@ -13,6 +13,17 @@
     "title": "Prendre rendez-vous vidéo privé",
     "close": "Fermer"
   },
+  "appointment": {
+    "pre-title": "Rendez-vous privé",
+    "title": "Prendre rendez-vous vidéo privé",
+    "description": "Réservez un appel vidéo en tête-à-tête pour découvrir la collection, parler d'une pièce ou explorer une création sur-mesure, où que vous soyez.",
+    "cta": "Réserver",
+    "text-header": {
+      "pre-title": "Atelier Kleinod",
+      "title": "Découvrir la collection",
+      "description": "Chaque pièce se comprend mieux de près. Réservez une présentation privée de la collection avec Lara au showroom de Paris ou de Vienne, ou en visioconférence personnelle, où que vous soyez."
+    }
+  },
   "statement-section": {
     "name": "Kleinod [ˈklaɪ̯noːt]",
     "line-1": "Un petit <italic>trésor précieux</italic>",

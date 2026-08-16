@@ -13,6 +13,17 @@
     "title": "Privaten Video-Termin vereinbaren",
     "close": "Schließen"
   },
+  "appointment": {
+    "pre-title": "Privater Termin",
+    "title": "Privaten Video-Termin vereinbaren",
+    "description": "Buchen Sie ein persönliches Video-Gespräch, um die Kollektion zu entdecken, ein Stück zu besprechen oder eine Maßanfertigung zu planen — von überall aus.",
+    "cta": "Jetzt buchen",
+    "text-header": {
+      "pre-title": "Atelier Kleinod",
+      "title": "Die Kollektion entdecken",
+      "description": "Jedes Stück erschließt sich am besten aus der Nähe. Vereinbaren Sie eine private Einführung in die Kollektion mit Lara im Showroom in Paris oder Wien — oder per persönlichem Videoanruf, wo immer Sie sind."
+    }
+  },
   "statement-section": {
     "name": "Kleinod [ˈklaɪ̯noːt]",
     "line-1": "Ein kleines, <italic>kostbares Kleinod</italic>",

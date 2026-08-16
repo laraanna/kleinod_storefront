@@ -13,6 +13,17 @@
     "title": "Schedule a private video appointment",
     "close": "Close"
   },
+  "appointment": {
+    "pre-title": "Private appointment",
+    "title": "Schedule a private video appointment",
+    "description": "Book a one-to-one video call to discover the collection, discuss a piece, or explore a bespoke commission from wherever you are.",
+    "cta": "Book now",
+    "text-header": {
+      "pre-title": "Atelier Kleinod",
+      "title": "Meet the Collection",
+      "description": "Every piece is easier to understand up close. Book a private introduction to the collection with Lara at the showroom in Paris or Vienna, or over a personal video call from wherever you are."
+    }
+  },
   "statement-section": {
     "name": "Kleinod [ˈklaɪ̯noːt]",
     "line-1": "A small, <italic>precious treasure</italic>",
