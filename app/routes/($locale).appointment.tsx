@@ -6,6 +6,7 @@ import {TextHeader} from '~/components/TextHeader';
 import {ImageTextCta} from '~/components/ImageTextCta';
 import {ImageCardGrid} from '~/components/ImageCardGrid';
 import {ImageAccordionSplit} from '~/components/ImageAccordionSplit';
+import ctaArrow from '~/assets/cta-arrow.svg';
 
 export const meta: MetaFunction = () => {
   return [{title: 'Atelier Kleinod | Appointment'}];
@@ -95,6 +96,23 @@ export default function Appointment() {
             },
           ]}
         />
+        <div className="mt-3xl flex justify-center">
+          <a
+            href="https://calendly.com/hello-kleinod-atelier"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-pre-title-small inline-flex items-center gap-xs-2xs border-1 border-fake-black p-s text-fake-black"
+          >
+            {t('appointment.book-cta')}
+            <img
+              src={ctaArrow}
+              alt=""
+              width={23}
+              height={4}
+              aria-hidden="true"
+            />
+          </a>
+        </div>
       </div>
       <ImageAccordionSplit
         src="https://cdn.shopify.com/s/files/1/0808/9255/9695/files/analog_atelier.jpg?v=1786906862"

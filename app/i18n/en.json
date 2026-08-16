@@ -14,6 +14,7 @@
     "close": "Close"
   },
   "appointment": {
+    "book-cta": "Book your appointment",
     "text-header": {
       "pre-title": "Atelier Kleinod",
       "title": "Meet the Collection",
