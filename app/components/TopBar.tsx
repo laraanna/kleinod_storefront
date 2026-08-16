@@ -68,8 +68,8 @@ export function TopBar() {
       }`}
     >
       <a
-        href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ3RH8SAIC1-_oj2Q7l0J_tr8HVIrfVUWlsBPWdZ9xgILUVyWfaKZzImN9fb24ICFanXbmDEYdCP"
-        target="_blank"
+        href="/appointment"
+        // target="_blank"
         rel="noopener noreferrer"
         className="font-pre-title-small inline-block text-fake-black"
       >

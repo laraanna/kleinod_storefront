@@ -14,14 +14,38 @@
     "close": "Fermer"
   },
   "appointment": {
-    "pre-title": "Rendez-vous privé",
-    "title": "Prendre rendez-vous vidéo privé",
-    "description": "Réservez un appel vidéo en tête-à-tête pour découvrir la collection, parler d'une pièce ou explorer une création sur-mesure, où que vous soyez.",
-    "cta": "Réserver",
     "text-header": {
       "pre-title": "Atelier Kleinod",
       "title": "Découvrir la collection",
       "description": "Chaque pièce se comprend mieux de près. Réservez une présentation privée de la collection avec Lara au showroom de Paris ou de Vienne, ou en visioconférence personnelle, où que vous soyez."
+    },
+    "online": {
+      "pre-title": "Consultation vidéo",
+      "title": "En ligne",
+      "description": "Rencontrez Lara pour une consultation vidéo personnelle et découvrez la collection, où que vous soyez.",
+      "cta": "Réserver un appel vidéo",
+      "alt": "Rendez-vous vidéo en ligne"
+    },
+    "vienna": {
+      "pre-title": "Showroom Vienne",
+      "title": "Vienne",
+      "description": [
+        "Retrouvez Lara au showroom de Vienne pour une présentation privée de la collection.",
+        "Florianigasse 54",
+        "1080 Wien"
+      ],
+      "cta": "Prendre rendez-vous",
+      "alt": "Rendez-vous showroom Vienne"
+    },
+    "paris": {
+      "pre-title": "Atelier Paris",
+      "title": "Paris",
+      "description": [
+        "Retrouvez Lara à l'atelier de Paris pour une présentation privée de la collection.",
+        "Le lieu sera communiqué avant le rendez-vous."
+      ],
+      "cta": "Prendre rendez-vous",
+      "alt": "Rendez-vous atelier Paris"
     }
   },
   "statement-section": {

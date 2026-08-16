@@ -94,7 +94,7 @@
   --spacing-m-l: clamp(1.125rem, 0.8182rem + 1.3636vw, 2.25rem);
   --spacing-l-3xl: clamp(1.5rem, 0.0682rem + 6.3636vw, 6.75rem);
   --spacing-3xl-5xl: clamp(4.5rem, 1.125rem + 15vw, 16.875rem);
-
+  --spacing-l-4xl: clamp(1.5rem, -1.1591rem + 11.8182vw, 11.25rem);
 
 }
 

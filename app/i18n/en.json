@@ -14,14 +14,31 @@
     "close": "Close"
   },
   "appointment": {
-    "pre-title": "Private appointment",
-    "title": "Schedule a private video appointment",
-    "description": "Book a one-to-one video call to discover the collection, discuss a piece, or explore a bespoke commission from wherever you are.",
-    "cta": "Book now",
     "text-header": {
       "pre-title": "Atelier Kleinod",
       "title": "Meet the Collection",
       "description": "Every piece is easier to understand up close. Book a private introduction to the collection with Lara at the showroom in Paris or Vienna, or over a personal video call from wherever you are."
+    },
+    "online": {
+      "pre-title": "Video consultation",
+      "title": "Online",
+      "description": "Meet Lara for a personal video consultation and discover the collection, wherever you are.",
+      "cta": "Book video call",
+      "alt": "Online video appointment"
+    },
+    "vienna": {
+      "pre-title": "Showroom Vienna",
+      "title": "Vienna",
+      "description": ["Visit Lara at the Vienna showroom for a private introduction to the collection.", "Florianigasse 54", "1080 Wien"],
+      "cta": "Make Appointment",
+      "alt": "Vienna showroom appointment"
+    },
+    "paris": {
+      "pre-title": "Atelier Paris",
+      "title": "Paris",
+      "description": ["Visit Lara at the Paris atelier for a private introduction to the collection.","Location to be shared before meeting."],
+      "cta": "Make Appointment",
+      "alt": "Paris showroom appointment"
     }
   },
   "statement-section": {

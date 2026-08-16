@@ -14,14 +14,38 @@
     "close": "Schließen"
   },
   "appointment": {
-    "pre-title": "Privater Termin",
-    "title": "Privaten Video-Termin vereinbaren",
-    "description": "Buchen Sie ein persönliches Video-Gespräch, um die Kollektion zu entdecken, ein Stück zu besprechen oder eine Maßanfertigung zu planen — von überall aus.",
-    "cta": "Jetzt buchen",
     "text-header": {
       "pre-title": "Atelier Kleinod",
       "title": "Die Kollektion entdecken",
       "description": "Jedes Stück erschließt sich am besten aus der Nähe. Vereinbaren Sie eine private Einführung in die Kollektion mit Lara im Showroom in Paris oder Wien — oder per persönlichem Videoanruf, wo immer Sie sind."
+    },
+    "online": {
+      "pre-title": "Videoberatung",
+      "title": "Online",
+      "description": "Treffen Sie Lara zu einer persönlichen Videoberatung und entdecken Sie die Kollektion — wo immer Sie sind.",
+      "cta": "Videoanruf buchen",
+      "alt": "Online-Video-Termin"
+    },
+    "vienna": {
+      "pre-title": "Showroom Wien",
+      "title": "Wien",
+      "description": [
+        "Besuchen Sie Lara im Wiener Showroom für eine private Einführung in die Kollektion.",
+        "Florianigasse 54",
+        "1080 Wien"
+      ],
+      "cta": "Termin vereinbaren",
+      "alt": "Termin im Showroom Wien"
+    },
+    "paris": {
+      "pre-title": "Atelier Paris",
+      "title": "Paris",
+      "description": [
+        "Besuchen Sie Lara im Pariser Atelier für eine private Einführung in die Kollektion.",
+        "Treffpunkt wird vor dem Termin mitgeteilt."
+      ],
+      "cta": "Termin vereinbaren",
+      "alt": "Termin im Atelier Paris"
     }
   },
   "statement-section": {
