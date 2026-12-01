@@ -1,11 +1,9 @@
-import {Await} from '@remix-run/react';
 import {Link} from '~/components/Link';
-import {Suspense, useEffect, useRef, useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import {Image} from '@shopify/hydrogen';
-import type {RecommendedProductsQuery} from 'storefrontapi.generated';
 import useMediaQuery from '../helper/matchMedia';
 import ImageSwiper from './ImageSwiper';
-import {banner} from '~/bannerData';
+import {banner, bannerSideImages} from '~/bannerData';
 import {useTranslation} from 'react-i18next';
 
 type BannerCollection = {
@@ -23,11 +21,9 @@ type BannerCollection = {
 
 export function BannerLanding({
   bannerCollection,
-  products,
   carousel = false,
 }: {
   bannerCollection?: BannerCollection;
-  products: Promise<RecommendedProductsQuery | null>;
   carousel?: boolean;
 }) {
   const [isClient, setIsClient] = useState(false);
@@ -199,54 +195,43 @@ export function BannerLanding({
         )}
       </div>
 
-      <Suspense fallback={<div>Loading...</div>}>
-        <Await resolve={products}>
-          {(response) => (
-            <div ref={productRef} className="banner-landing--products">
-              {response
-                ? response.collection?.products.nodes.map((product, index) => {
-                    const isAboveFold = index < 3;
-                    return (
-                      <div key={product.id} className="product-item">
-                        <Link
-                          key={product.id}
-                          className="recommended-product"
-                          to={`/products/${product.handle}`}
-                        >
-                          <div className="relative w-full">
-                            <Image
-                              data={product.images.nodes[0]}
-                              className="w-full h-auto"
-                              aspectRatio="4/5"
-                              width={1500}
-                              height={2000}
-                              loading={isAboveFold ? 'eager' : 'lazy'}
-                              fetchPriority={isAboveFold ? 'high' : 'low'}
-                            />
+      <div ref={productRef} className="banner-landing--products">
+        {bannerSideImages.map((image, index) => (
+          <div key={image.id} className="product-item">
+            <Link className="recommended-product" to={image.link}>
+              <div className="relative aspect-[4/5] w-full overflow-hidden">
+                <Image
+                  src={image.url}
+                  alt={image.alt}
+                  aspectRatio="4/5"
+                  sizes="(min-width: 45em) 50vw, 100vw"
+                  width={1500}
+                  height={2000}
+                  className="absolute top-0 left-0 h-full w-full object-cover"
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                  fetchPriority={index === 0 ? 'high' : 'low'}
+                />
 
-                            <div className="cta-headers">
-                              <span className="uppercase text-sm">
-                                {t('general.discover')}
-                              </span>
-                              <p className="cta uppercase text-2xl">
-                                {product.title.split(' ').map((word) => (
-                                  <span key={product.id + '-' + word}>
-                                    {word}
-                                    <br />
-                                  </span>
-                                ))}
-                              </p>
-                            </div>
-                          </div>
-                        </Link>
-                      </div>
-                    );
-                  })
-                : null}
-            </div>
-          )}
-        </Await>
-      </Suspense>
+                {index === 0 && image.title && (
+                  <div className="cta-headers">
+                    <span className="uppercase text-sm">
+                      {t('general.discover')}
+                    </span>
+                    <p className="cta uppercase text-2xl">
+                      {image.title.split(' ').map((word) => (
+                        <span key={`${image.id}-${word}`}>
+                          {word}
+                          <br />
+                        </span>
+                      ))}
+                    </p>
+                  </div>
+                )}
+              </div>
+            </Link>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

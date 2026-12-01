@@ -80,14 +80,16 @@ function CartDiscounts({
 
       {/* Show an input to apply a discount */}
       <UpdateDiscountForm discountCodes={codes}>
-        <div>
+        <div className="cart-code-field">
           <input
             type="text"
             name="discountCode"
             placeholder={t('cart.discount-code')}
+            className="cart-code-field__input"
           />
-          &nbsp;&nbsp;&nbsp;
-          <button type="submit">{t('cart.apply')}</button>
+          <button type="submit" className="cart-code-field__submit">
+            {t('cart.apply')}
+          </button>
         </div>
       </UpdateDiscountForm>
     </div>
@@ -153,20 +155,22 @@ function CartGiftCard({
         </div>
       </dl>
 
-      {/* Show an input to apply a discount */}
+      {/* Show an input to apply a gift card */}
       <UpdateGiftCardForm
         giftCardCodes={appliedGiftCardCodes.current}
         saveAppliedCode={saveAppliedCode}
       >
-        <div>
+        <div className="cart-code-field">
           <input
             type="text"
             name="giftCardCode"
             placeholder={t('cart.gift-card-code')}
             ref={giftCardCodeInput}
+            className="cart-code-field__input"
           />
-          &nbsp;&nbsp;&nbsp;
-          <button type="submit">{t('cart.apply')}</button>
+          <button type="submit" className="cart-code-field__submit">
+            {t('cart.apply')}
+          </button>
         </div>
       </UpdateGiftCardForm>
     </div>

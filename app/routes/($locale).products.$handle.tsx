@@ -14,11 +14,17 @@ import {getVariantUrl, useVariantUrl} from '~/lib/variants';
 import {ProductPrice} from '~/components/ProductPrice';
 import {ProductImage} from '~/components/ProductImage';
 import {ProductForm} from '~/components/ProductForm';
-import {AtelierSection} from 'app/components/AtelierSection';
+import {AboutSection} from '~/components/AboutSection';
+import {NewsletterSection} from '~/components/NewsletterSection';
 import ImageSwiper from '~/components/ImageSwiper';
 import useMediaQuery from '../helper/matchMedia';
-import {customEngraveID} from '~/specialProductFeatures';
+import {
+  customEngraveID,
+  littleLuckHandle,
+  silverChainHandle,
+} from '~/specialProductFeatures';
 import {useTranslation} from 'react-i18next';
+import type {SilverChainAddon} from '~/components/ProductForm';
 
 // export const meta: MetaFunction<typeof loader> = ({data}) => {
 //   return [{title: `Atelier Kleinod | ${data?.product.title ?? ''}`}];
@@ -150,10 +156,39 @@ async function loadCriticalData({
     }
   }
 
+  let silverChain: SilverChainAddon = null;
+  if (handle === littleLuckHandle) {
+    try {
+      const {product: chainProduct} = await storefront.query(
+        SILVER_CHAIN_PRODUCT_QUERY,
+        {variables: {handle: silverChainHandle}},
+      );
+      const chainVariant = chainProduct?.selectedOrFirstAvailableVariant;
+      if (chainVariant?.id) {
+        const image = chainVariant.image || chainProduct?.featuredImage;
+        silverChain = {
+          variantId: chainVariant.id,
+          price: chainVariant.price,
+          availableForSale: chainVariant.availableForSale,
+          title: chainProduct?.title || 'Silver Chain',
+          image: image
+            ? {
+                url: image.url,
+                altText: image.altText,
+              }
+            : null,
+        };
+      }
+    } catch (error) {
+      console.error('Error fetching silver chain add-on:', error);
+    }
+  }
+
   return {
     product,
     materialData,
     recommendedProductsData,
+    silverChain,
   };
 }
 
@@ -207,7 +242,7 @@ function redirectToFirstVariant({
 }
 
 export default function Product() {
-  const {product, variants, materialData, recommendedProductsData} =
+  const {product, variants, materialData, recommendedProductsData, silverChain} =
     useLoaderData<typeof loader>();
   const selectedVariant = useOptimisticVariant(
     product.selectedVariant,
@@ -264,6 +299,11 @@ export default function Product() {
   // }, [subscribe]);
 
   const isLargeScreen = useMediaQuery('(min-width: 45em)');
+  const [mediaReady, setMediaReady] = useState(false);
+
+  useEffect(() => {
+    setMediaReady(true);
+  }, []);
 
   const {title, descriptionHtml} = product;
 
@@ -328,11 +368,14 @@ export default function Product() {
   }, [productImages]);
 
   const {t} = useTranslation();
+  const hasOffwhiteBg = product.tags?.includes('bg-white');
 
   return (
-    <div className="product--wrapper">
+    <div
+      className={`product--wrapper${hasOffwhiteBg ? ' product--wrapper--offwhite' : ''}`}
+    >
       <div className="product--container">
-        {!isLargeScreen ? (
+        {!mediaReady ? null : !isLargeScreen ? (
           <ImageSwiper
             type="PRODUCT"
             images={mainImages.map((img: any) => ({
@@ -372,13 +415,14 @@ export default function Product() {
               ))}
             </div>
             {activeImage && (
-              <div className="product-image">
+              <div className="product-image relative ml-auto aspect-[4/5] w-full max-w-[700px] overflow-hidden">
                 <Image
                   alt={activeImage.altText || 'Product Image'}
                   aspectRatio="4/5"
                   data={activeImage}
                   key={activeImage.id}
                   sizes="(min-width: 45em) 50vw, 100vw"
+                  className="absolute top-0 left-0 h-full w-full object-cover"
                   loading="eager"
                   fetchPriority="high"
                 />
@@ -414,6 +458,7 @@ export default function Product() {
                 product={product}
                 selectedVariant={selectedVariant}
                 variants={[]}
+                silverChain={silverChain}
               />
             }
           >
@@ -426,6 +471,7 @@ export default function Product() {
                   product={product}
                   selectedVariant={selectedVariant}
                   variants={data?.product?.variants.nodes || []}
+                  silverChain={silverChain}
                 />
               )}
             </Await>
@@ -449,13 +495,14 @@ export default function Product() {
       </div>
       <div className="product--imageShowcase">
         {lastTwoImages.map((image: any, index: number) => (
-          <div key={image.id}>
+          <div key={image.id} className="relative aspect-[4/5] overflow-hidden">
             <Image
               data={image}
               crop="center"
               aspectRatio="4/5"
               sizes="(min-width: 50vw) 50vw, 100vw"
               alt={image.altText || `Image ${index + 1}`}
+              className="absolute top-0 left-0 h-full w-full object-cover"
               loading="lazy"
               fetchPriority="low"
             />
@@ -466,7 +513,7 @@ export default function Product() {
       {/* Related Products Section */}
       <div className="product--relatedProducts">
         <h3>{t('product.you-might-also-like')}</h3>
-        {!isLargeScreen ? (
+        {!mediaReady ? null : !isLargeScreen ? (
           <ImageSwiper
             type="RECOMMENDATION"
             productRecommendation={recommendedProductsData}
@@ -506,7 +553,8 @@ export default function Product() {
           </div>
         )}
       </div>
-      <AtelierSection></AtelierSection>
+      <AboutSection />
+      <NewsletterSection />
     </div>
   );
 }
@@ -523,6 +571,42 @@ query($id: ID!, $language: LanguageCode) @inContext(language: $language) {
   }
 }
 `;
+
+const SILVER_CHAIN_PRODUCT_QUERY = `#graphql
+  query SilverChainProduct(
+    $country: CountryCode
+    $language: LanguageCode
+    $handle: String!
+  ) @inContext(country: $country, language: $language) {
+    product(handle: $handle) {
+      id
+      handle
+      title
+      featuredImage {
+        id
+        url
+        altText
+        width
+        height
+      }
+      selectedOrFirstAvailableVariant {
+        id
+        availableForSale
+        price {
+          amount
+          currencyCode
+        }
+        image {
+          id
+          url
+          altText
+          width
+          height
+        }
+      }
+    }
+  }
+` as const;
 
 const PRODUCT_VARIANT_FRAGMENT = `#graphql
   fragment ProductVariant on ProductVariant {
@@ -568,6 +652,7 @@ const PRODUCT_FRAGMENT = `#graphql
     vendor
     handle
     productType
+    tags
     descriptionHtml
     collections(first: 1) {
       edges {

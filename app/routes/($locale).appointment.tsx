@@ -41,6 +41,7 @@ export default function Appointment() {
           ctaTo="https://calendly.com/hello-kleinod-atelier/30min"
         />
         <ImageTextCta
+          id="showroom-vienna"
           src="https://cdn.shopify.com/s/files/1/0808/9255/9695/files/appointment_vienna.jpg?v=1786903982"
           alt={t('appointment.vienna.alt')}
           preTitle={t('appointment.vienna.pre-title')}

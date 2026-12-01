@@ -11,6 +11,7 @@ import {useEffect, useState} from 'react'; // Import useEffect from React
 import Product from './($locale).products.$handle';
 import useMediaQuery from '../helper/matchMedia';
 import {categories, materials} from '~/filterData';
+import {catalogHiddenQuery} from '~/specialProductFeatures';
 import { useTranslation } from 'react-i18next';
 
 enum ProductSortKeys {
@@ -85,6 +86,11 @@ async function loadCriticalData({
   if (noFiltersSelected) {
     filter = '-product_type:wedding';
   }
+
+  // Always hide add-on products (e.g. silver chain for Little Luck)
+  filter = filter
+    ? `${filter} AND ${catalogHiddenQuery}`
+    : catalogHiddenQuery;
 
   const [{products}] = await Promise.all([
     storefront.query(CATALOG_QUERY, {

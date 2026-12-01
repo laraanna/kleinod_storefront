@@ -9,6 +9,8 @@ export type ImageOverlayPanel = {
   alt?: string;
   cta?: string;
   ctaTo?: string;
+  /** CSS object-position value, e.g. "center 65%" */
+  objectPosition?: string;
 };
 
 type ImageOverlaySectionProps =
@@ -20,6 +22,7 @@ type ImageOverlaySectionProps =
       alt?: never;
       cta?: never;
       ctaTo?: never;
+      objectPosition?: never;
     };
 
 function OverlayPanel({
@@ -28,6 +31,7 @@ function OverlayPanel({
   alt = '',
   cta,
   ctaTo,
+  objectPosition,
   sizes,
 }: ImageOverlayPanel & {sizes: string}) {
   return (
@@ -39,6 +43,7 @@ function OverlayPanel({
         width={2400}
         height={3000}
         className="h-full w-full object-cover"
+        style={objectPosition ? {objectPosition} : undefined}
       />
       <div className="absolute top-0 left-0 z-[1] h-full w-full bg-bg-black/20" />
       {(text || cta) && (

@@ -110,6 +110,9 @@
     "cta": "Prozess",
     "alt": "Schmuckzeichnungen"
   },
+  "product-highlight": {
+    "title": "The Edit"
+  },
   "hero": {
     "title": "Zeitlose Erbstücke für die Ewigkeit",
     "splitWord": "Erbstücke"
@@ -219,7 +222,9 @@
     "production-delay": "Wir fertigen jedes Stück nach Bestellung mit einer Produktionszeit von 2-3 Wochen.",
     "add-to-cart": "In den Warenkorb",
     "sold-out": "Ausverkauft",
-    "you-might-also-like": "Mehr entdecken"
+    "you-might-also-like": "Mehr entdecken",
+    "add-silver-chain": "Sterling-Silberkette hinzufügen",
+    "add-silver-chain-price": "+€30"
   },
   "commission": {
     "title-1": "Maßanfertigungen",
@@ -231,9 +236,37 @@
     "description-3b": "lassen Sie uns gemeinsam etwas Besonderes schaffen."
   },
   "about": {
-    "title": "Unser Story",
-    "paragraph-1": "Atelier Kleinod entstand aus einer einfachen Idee: Schmuck sollte persönlich sein. Etwas, das man nah bei sich trägt. Etwas, das ganz natürlich Teil des Lebens wird. An ihrer Werkbank in Paris formt Lara Anna Wagner jedes Stück mit einer stillen, bewussten Hand. Ihre Arbeit ist auf Klarheit ausgerichtet – eine Form beginnt als Gedanke und wird zu einem kleinen Objekt mit Präsenz und Seele. Kleinod arbeitet mit edlen Materialien und lässt diese für sich selbst sprechen. Jedes Stück fühlt sich von Anfang an vertraut an und gewinnt mit der Zeit an Intimität. Es gibt keine Eile, kein unnötiges Ornament, kein Rauschen. Nur den langsamen Rhythmus, Metall in etwas Bedeutungsvolles zu verwandeln. Das Atelier vereint die Feinfühligkeit traditioneller Handarbeit mit einem zeitgenössischen Blick.",
-    "paragraph-2": "Kleinod arbeitet mit edlen Materialien und lässt diese für sich selbst sprechen. Jedes Stück ist so gefertigt, dass es sich von Beginn an vertraut anfühlt und mit der Zeit an Intimität gewinnt. Es gibt keine Eile, kein unnötiges Ornament, kein Rauschen. Nur den langsamen Rhythmus, Metall in etwas zu formen, das eine Bedeutung in sich trägt. Das Atelier verbindet die Sensibilität traditioneller Handwerkskunst mit einem zeitgenössischen Blick.",
-    "paragraph-3": "Das Ergebnis ist Schmuck, der Ruhe und Beständigkeit ausstrahlt. Stücke, die ein Leben begleiten, anstatt es nur zu inszenieren. Objekte, die nah am Körper bleiben, an Präsenz gewinnen und eins werden mit der Person, die sie trägt."
+    "text-header": {
+      "pre-title": "Atelier Kleinod",
+      "title": "Über Atelier Kleinod",
+      "description": "Versteckt in einem Apartmentstudio in Paris ist das Atelier zuerst Werkstatt, dann Showroom. Kommen Sie vorbei und sehen Sie, wo die Stücke entstehen — oder setzen Sie sich mit Lara zusammen, um etwas ganz Eigenes zu entwerfen."
+    },
+    "title": "Unsere Geschichte",
+    "paragraph-1": "Atelier Kleinod entstand aus einer einfachen Idee: Schmuck sollte persönlich sein, etwas, das man nah bei sich trägt. An ihrer Werkbank in Paris formt Lara Anna Wagner jedes Stück mit einer stillen, bewussten Hand und verwandelt einen Gedanken in ein kleines Objekt mit Präsenz und Seele.",
+    "paragraph-2": "Kleinod arbeitet mit edlen Materialien und lässt sie für sich sprechen. Es gibt keine Eile und kein Rauschen — nur traditionelle Handarbeit, gesehen durch einen zeitgenössischen Blick.",
+    "paragraph-3": "Das Ergebnis ist ruhiger, geerdeter Schmuck, der ein Leben begleitet, statt es zu inszenieren — mit der Zeit vertrauter wird und am Ende Teil der Person, die ihn trägt.",
+    "zigzag": {
+      "items": [
+        {
+          "title": "Edle, <italic>intime Erbstücke</italic>",
+          "description": "Gold, Silber und sorgfältig ausgewählte Steine, geformt zu Stücken, die jeden Tag getragen und weitergegeben werden sollen. Jedes Design beginnt als Skizze auf Papier und wird verfeinert, bis nichts Unnötiges bleibt.",
+          "alt": "Edle Materialien im Atelier"
+        },
+        {
+          "title": "Von Hand gemacht.",
+          "description": "Jeder Schritt geschieht im eigenen Haus — vom ersten Modell über das Fassen jedes Steins bis zum finalen Polieren. Die Stücke entstehen in kleinen Auflagen, damit jedes einzeln fertiggestellt wird.",
+          "alt": "Handwerklicher Schmuckprozess"
+        },
+        {
+          "title": "Von Lara gemacht",
+          "description": "In Österreich geboren und in französischem Savoir-faire ausgebildet, entwirft und fertigt Lara jedes Kleinod-Stück selbst und führt so zwei Traditionen in jedem zusammen. Bei Maßanfertigungen arbeitet sie direkt mit jeder Kundin und jedem Kunden — von der ersten Skizze bis zum fertigen Stück.",
+          "alt": "Lara im Atelier"
+        }
+      ]
+    },
+    "insignia": {
+      "title": "Unser Insignum",
+      "description": "Im Altdeutschen war ein Kleinod auch das Emblem am Helm eines Ritters. Unser Insignum trägt diesen Gedanken ins Atelier: ein stilles Zeichen für ein kleines Haus handgemachten Schmucks."
+    }
   }
 }

@@ -110,6 +110,9 @@
     "cta": "Processus",
     "alt": "Dessins de bijoux"
   },
+  "product-highlight": {
+    "title": "The Edit"
+  },
   "hero": {
     "title": "Objets de vie,",
     "splitWord": "portés de main"
@@ -219,7 +222,9 @@
     "production-delay": "Nous façonnons chaque pièce sur commande avec un délai de fabrication de 2 à 3 semaines.",
     "add-to-cart": "Ajouter au panier",
     "sold-out": "Rupture de stock",
-    "you-might-also-like": "Vous aimerez aussi"
+    "you-might-also-like": "Vous aimerez aussi",
+    "add-silver-chain": "Ajouter une chaîne en argent sterling",
+    "add-silver-chain-price": "+€30"
   },
   "commission": {
     "title-1": "Pièces sur-mesure",
@@ -231,9 +236,37 @@
     "description-3b": "créons ensemble quelque chose d'exceptionnel."
   },
   "about": {
+    "text-header": {
+      "pre-title": "Atelier Kleinod",
+      "title": "À propos d'Atelier Kleinod",
+      "description": "Niché dans un studio-appartement à Paris, l'atelier est d'abord un atelier de création, puis un showroom. Venez voir où les pièces prennent forme, ou asseyez-vous avec Lara pour créer quelque chose qui vous est entièrement propre."
+    },
     "title": "Notre Histoire",
-    "paragraph-1": "Atelier Kleinod est né d'une idée simple : le bijou doit être personnel. Quelque chose que l'on garde près de soi, qui s'installe naturellement dans notre vie. Depuis son atelier à Paris, Lara-Anna Wagner façonne avec precision chaque piece à la main. Une forme commence par une pensée, puis devient un petit objet doté d'une présence et d'une âme.",
-    "paragraph-2": "Kleinod travaille les matériaux nobles en les laissant s'exprimer d'eux-mêmes. Chaque pièce est conçue pour sembler familière dès le premier instant et devenir plus intime avec le temps. Pas d'ornement superflu, pas de bruit. Juste le métal façonné en un objet porteur de sens. L'atelier lie geste traditionnel et regard contemporain.",
-    "paragraph-3": "Cette confection a pour résultat, des collections sereines et intemporelles. Des objets qui restent proches, gagnent en présence et finissent par faire corps avec la personne qui les porte."
+    "paragraph-1": "Atelier Kleinod est né d'une idée simple : le bijou doit être personnel, quelque chose que l'on garde près de soi. Depuis son établi à Paris, Lara Anna Wagner façonne chaque pièce d'une main calme et intentionnelle, transformant une pensée en un petit objet doté de présence et d'âme.",
+    "paragraph-2": "Kleinod travaille les matériaux nobles en les laissant s'exprimer. Pas de précipitation, pas de bruit — seulement le geste traditionnel vu à travers un regard contemporain.",
+    "paragraph-3": "Le résultat est un bijou calme et ancré, qui accompagne une vie plutôt que de la mettre en scène, devient plus intime avec le temps et, au bout du compte, fait partie de la personne qui le porte.",
+    "zigzag": {
+      "items": [
+        {
+          "title": "Des héritages nobles et <italic>intimes</italic>",
+          "description": "Or, argent et pierres soigneusement choisies, façonnés en pièces destinées à être portées au quotidien et transmises. Chaque création commence par un croquis sur papier et se raffine jusqu'à ce que rien ne semble superflu.",
+          "alt": "Matériaux nobles à l'atelier"
+        },
+        {
+          "title": "Fait à la main.",
+          "description": "Chaque étape se fait en interne, du premier modèle au sertissage de chaque pierre et au polissage final. Les pièces sont réalisées en petites séries, afin que chacune soit finie individuellement.",
+          "alt": "Processus de joaillerie artisanale"
+        },
+        {
+          "title": "Fait par Lara",
+          "description": "Née en Autriche et formée au savoir-faire français, Lara conçoit et réalise elle-même chaque pièce Kleinod, réunissant deux traditions en chacune. Pour les commandes sur mesure, elle travaille directement avec chaque client, du premier croquis à la pièce terminée.",
+          "alt": "Lara à l'atelier"
+        }
+      ]
+    },
+    "insignia": {
+      "title": "Notre Insigne",
+      "description": "En vieux allemand, un Kleinod était aussi l'emblème porté sur le heaume d'un chevalier. Notre insigne prolonge cette idée dans l'atelier : un emblème discret pour une petite maison de joaillerie artisanale."
+    }
   }
 }

@@ -1,9 +1,24 @@
-import {defineConfig} from 'vite';
+import {defineConfig, type Plugin} from 'vite';
 import {hydrogen} from '@shopify/hydrogen/vite';
 import {oxygen} from '@shopify/mini-oxygen/vite';
 import {vitePlugin as remix} from '@remix-run/dev';
 import tsconfigPaths from 'vite-tsconfig-paths';
 import tailwindcss from '@tailwindcss/vite';
+
+/**
+ * i18next is initialized once on the client from root loader data, so JSON
+ * edits don't update the UI via HMR. Force a full reload for locale files.
+ */
+function i18nFullReload(): Plugin {
+  return {
+    name: 'i18n-full-reload',
+    handleHotUpdate({file, server}) {
+      if (file.includes('/app/i18n/') && file.endsWith('.json')) {
+        server.ws.send({type: 'full-reload', path: '*'});
+      }
+    },
+  };
+}
 
 export default defineConfig({
   plugins: [
@@ -21,6 +36,7 @@ export default defineConfig({
       },
     }),
     tsconfigPaths(),
+    i18nFullReload(),
   ],
   build: {
     // Allow a strict Content-Security-Policy

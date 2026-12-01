@@ -3,6 +3,7 @@ import {Link} from '~/components/Link';
 import ctaArrow from '~/assets/cta-arrow.svg';
 
 type ImageTextCtaProps = {
+  id?: string;
   src: string;
   alt?: string;
   preTitle: string;
@@ -20,6 +21,7 @@ function getDescriptionLines(value: string | string[]): string[] {
 }
 
 export function ImageTextCta({
+  id,
   src,
   alt = '',
   preTitle,
@@ -42,7 +44,10 @@ export function ImageTextCta({
   );
 
   return (
-    <section className="flex w-full flex-col-reverse items-stretch bg-offwhite py-s-l text-fake-black min-[45em]:flex-row min-[45em]:items-center min-[45em]:px-l-4xl">
+    <section
+      id={id}
+      className="flex w-full scroll-mt-[calc(var(--header-height)+var(--top-bar-height))] flex-col-reverse items-stretch bg-offwhite py-s-l text-fake-black min-[45em]:flex-row min-[45em]:items-center min-[45em]:px-l-4xl"
+    >
       <div className="relative aspect-[3/2] w-full shrink-0 overflow-hidden min-[45em]:w-[38%]">
         <Image
           src={src}

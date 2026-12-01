@@ -1,15 +1,9 @@
 import {defer, type LoaderFunctionArgs} from '@shopify/remix-oxygen';
-import {Await, useLoaderData, Link, type MetaFunction} from '@remix-run/react';
-import {Suspense} from 'react';
-import {Image, Money} from '@shopify/hydrogen';
-import type {
-  FeaturedCollectionFragment,
-  RecommendedProductsQuery,
-} from 'storefrontapi.generated';
+import {useLoaderData, type MetaFunction} from '@remix-run/react';
+import {Image} from '@shopify/hydrogen';
+import type {FeaturedCollectionFragment} from 'storefrontapi.generated';
 import {BannerLanding} from 'app/components/BannerLanding';
-import {AtelierSection} from 'app/components/AtelierSection';
-import {AboutSection} from 'app/components/AboutSection';
-import {HeroBanner} from 'app/components/HeroBanner';
+import {AboutSection} from '~/components/AboutSection';
 import {NewsletterSection} from 'app/components/NewsletterSection';
 import {StatementSection} from 'app/components/StatementSection';
 import {ImageOverlaySection} from 'app/components/ImageOverlaySection';
@@ -17,6 +11,7 @@ import {
   ProductHighlight,
   HIGHLIGHT_COLLECTION_QUERY,
 } from 'app/components/ProductHighlight';
+import {Link} from '~/components/Link';
 import {useTranslation} from 'react-i18next';
 
 export const meta: MetaFunction = () => {
@@ -24,13 +19,8 @@ export const meta: MetaFunction = () => {
 };
 
 export async function loader(args: LoaderFunctionArgs) {
-  // Start fetching non-critical data without blocking time to first byte
-  const deferredData = loadDeferredData(args);
-
-  // Await the critical data required to render initial state of the page
   const criticalData = await loadCriticalData(args);
-
-  return defer({...deferredData, ...criticalData});
+  return defer({...criticalData});
 }
 
 /**
@@ -55,25 +45,6 @@ async function loadCriticalData({context}: LoaderFunctionArgs) {
   };
 }
 
-/**
- * Load data for rendering content below the fold. This data is deferred and will be
- * fetched after the initial page load. If it's unavailable, the page should still 200.
- * Make sure to not throw any errors here, as it will cause the page to 500.
- */
-function loadDeferredData({context}: LoaderFunctionArgs) {
-  const recommendedProducts = context.storefront
-    .query(RECOMMENDED_PRODUCTS_QUERY)
-    .catch((error) => {
-      // Log query errors, but don't throw them so the page can still render
-      console.error(error);
-      return null;
-    });
-
-  return {
-    recommendedProducts,
-  };
-}
-
 export default function Homepage() {
   const data = useLoaderData<typeof loader>();
   const {t} = useTranslation();
@@ -82,7 +53,6 @@ export default function Homepage() {
     <div className="home--wrapper">
       <BannerLanding
         bannerCollection={data.bannerCollection}
-        products={data.recommendedProducts}
         carousel={false}
       />
       <StatementSection />
@@ -92,7 +62,12 @@ export default function Homepage() {
         alt={t('image-overlay-section.alt')}
       />
       <AboutSection />
-      <ProductHighlight products={data.highlightCollection?.products.nodes} />
+      <div className="bg-bg-black pb-3xl">
+        <h2 className="font-header-2-regular px-l-3xl py-xl text-white">
+          {t('product-highlight.title')}
+        </h2>
+        <ProductHighlight products={data.highlightCollection?.products.nodes} />
+      </div>
       <ImageOverlaySection
         src="https://cdn.shopify.com/s/files/1/0808/9255/9695/files/overlay_image_drawings.jpg?v=1786725772"
         text={t('image-overlay-drawing.text')}
@@ -107,18 +82,18 @@ export default function Homepage() {
             text: t('image-overlay-custom-work.text'),
             alt: t('image-overlay-custom-work.alt'),
             cta: t('image-overlay-custom-work.cta'),
+            ctaTo: '/appointment',
           },
           {
             src: 'https://cdn.shopify.com/s/files/1/0808/9255/9695/files/overlay_image_showroom.jpg?v=1786799007',
             text: t('image-overlay-showroom.text'),
             alt: t('image-overlay-showroom.alt'),
             cta: t('image-overlay-showroom.cta'),
+            ctaTo: '/appointment#showroom-vienna',
           },
         ]}
       />
       <NewsletterSection />
-
-      {/* <RecommendedProducts products={data.recommendedProducts} /> */}
     </div>
   );
 }
@@ -224,78 +199,4 @@ const FEATURED_COLLECTION_QUERY = `#graphql
       }
     }
   }
-` as const;
-
-// function RecommendedProducts({
-//   products,
-// }: {
-//   products: Promise<RecommendedProductsQuery | null>;
-// }) {
-//   return (
-//     <div className="recommended-products">
-//       <h2>Recommended Products</h2>
-//       <Suspense fallback={<div>Loading...</div>}>
-//         <Await resolve={products}>
-//           {(response) => (
-//             <div className="recommended-products-grid">
-//               {response && response.collection
-//                 ? response.collection.products.nodes.map((product) => (
-//                     <Link
-//                       key={product.id}
-//                       className="recommended-product"
-//                       to={`/products/${product.handle}`}
-//                     >
-//                       <Image
-//                         data={product.images.nodes[0]}
-//                         aspectRatio="1/1"
-//                         sizes="(min-width: 45em) 20vw, 50vw"
-//                       />
-//                       <h4>{product.title}</h4>
-//                       <small>
-//                         <Money data={product.priceRange.minVariantPrice} />
-//                       </small>
-//                     </Link>
-//                   ))
-//                 : null}
-//             </div>
-//           )}
-//         </Await>
-//       </Suspense>
-//       <br />
-//     </div>
-//   );
-// }
-
-const RECOMMENDED_PRODUCTS_QUERY = `#graphql
-fragment RecommendedProduct on Product {
-  id
-  title
-  handle
-  priceRange {
-    minVariantPrice {
-      amount
-      currencyCode
-    }
-  }
-  images(first: 1) {
-    nodes {
-      id
-      url
-      altText
-      width
-      height
-    }
-  }
-}
-
-query RecommendedProducts($country: CountryCode, $language: LanguageCode) 
-@inContext(country: $country, language: $language) {
-  collection(handle: "banner") {
-    products(first: 4, reverse: false) {
-      nodes {
-        ...RecommendedProduct
-      }
-    }
-  }
-}
 ` as const;

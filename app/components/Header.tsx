@@ -378,7 +378,7 @@ function HeaderCtas({
   const isDesktop = useMediaQuery('(min-width: 45em)');
   return (
     <nav className="header-ctas" role="navigation">
-      {isDesktop && <LanguageSelector />}
+      {/* {isDesktop && <LanguageSelector />} */}
       <CartToggle cart={cart} />
     </nav>
   );

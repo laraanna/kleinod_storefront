@@ -82,14 +82,17 @@ const ImageSwiper: React.FC<ImageSwiperProps> = ({
       {type == 'PRODUCT' &&
         images.map((image, index) => (
           <SwiperSlide key={image.id}>
-            <Image
-              src={image.url}
-              alt={image.altText || `Slide ${image.id}`}
-              aspectRatio="4/5"
-              sizes="100vw"
-              loading={index === 0 ? 'eager' : 'lazy'}
-              fetchPriority={index === 0 ? 'high' : 'low'}
-            />
+            <div className="relative aspect-[4/5] w-full overflow-hidden">
+              <Image
+                src={image.url}
+                alt={image.altText || `Slide ${image.id}`}
+                aspectRatio="4/5"
+                sizes="100vw"
+                className="absolute top-0 left-0 h-full w-full object-cover"
+                loading={index === 0 ? 'eager' : 'lazy'}
+                fetchPriority={index === 0 ? 'high' : 'low'}
+              />
+            </div>
           </SwiperSlide>
         ))}
 
