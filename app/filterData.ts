@@ -1,6 +1,7 @@
 export const categories = [
   {id: 'rings'},
   {id: 'necklaces'},
+  {id: 'pendants'},
   {id: 'bracelets'},
   {id: 'earrings'},
   {id: 'objects'},
