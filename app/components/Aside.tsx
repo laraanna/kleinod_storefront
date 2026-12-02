@@ -3,11 +3,11 @@ import {
   type ReactNode,
   useContext,
   useEffect,
+  useRef,
   useState,
 } from 'react';
-// import {NavLink} from '@remix-run/react';
+import {useNavigation} from '@remix-run/react';
 import {NavLink} from '~/components/Link';
-import {LanguageSelector} from '~/components/LanguageSelector';
 
 type AsideType =
   | 'search'
@@ -20,6 +20,7 @@ type AsideContextValue = {
   type: AsideType;
   open: (mode: AsideType) => void;
   close: () => void;
+  isNavigating: boolean;
 };
 
 /**
@@ -41,7 +42,7 @@ export function Aside({
   type: AsideType;
   heading: React.ReactNode;
 }) {
-  const {type: activeType, close} = useAside();
+  const {type: activeType, close, isNavigating} = useAside();
   const expanded = type === activeType;
 
   useEffect(() => {
@@ -64,22 +65,22 @@ export function Aside({
   return (
     <div
       aria-modal
-      className={`overlay ${expanded ? 'expanded' : ''}`}
+      aria-busy={expanded && isNavigating}
+      className={`overlay${expanded ? ' expanded' : ''}${
+        expanded && isNavigating ? ' is-navigating' : ''
+      }`}
       role="dialog"
     >
       <button className="close-outside" onClick={close} />
       <aside>
         <header>
           {type === 'mobile' ? (
-            <NavLink prefetch="intent" to="/" end>
-              <button className="header--logo" onClick={close}>
-                {heading}
-              </button>
+            <NavLink to="/" end reloadDocument>
+              <button className="header--logo">{heading}</button>
             </NavLink>
           ) : (
             <h3>{heading}</h3>
           )}
-          {/* <LanguageSelector /> */}
           <button className="close reset" onClick={close}>
             &times;
           </button>
@@ -94,6 +95,32 @@ const AsideContext = createContext<AsideContextValue | null>(null);
 
 Aside.Provider = function AsideProvider({children}: {children: ReactNode}) {
   const [type, setType] = useState<AsideType>('closed');
+  const navigation = useNavigation();
+  const pendingClose = useRef(false);
+  const isMenuOpen = type === 'mobile' || type === 'search';
+  const isNavigating = isMenuOpen && navigation.state !== 'idle';
+
+  useEffect(() => {
+    if (!isMenuOpen) {
+      pendingClose.current = false;
+      return;
+    }
+
+    // Click started a route change — keep menu open and wait
+    if (navigation.state === 'loading') {
+      pendingClose.current = true;
+      return;
+    }
+
+    // Page finished loading — close after the new view can paint
+    if (pendingClose.current && navigation.state === 'idle') {
+      pendingClose.current = false;
+      const frame = requestAnimationFrame(() => {
+        setType('closed');
+      });
+      return () => cancelAnimationFrame(frame);
+    }
+  }, [navigation.state, isMenuOpen]);
 
   return (
     <AsideContext.Provider
@@ -101,6 +128,7 @@ Aside.Provider = function AsideProvider({children}: {children: ReactNode}) {
         type,
         open: setType,
         close: () => setType('closed'),
+        isNavigating,
       }}
     >
       {children}

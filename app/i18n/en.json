@@ -227,7 +227,15 @@
     "sold-out": "Sold out",
     "you-might-also-like": "You might also like",
     "add-silver-chain": "Add a sterling silver chain",
-    "add-silver-chain-price": "+€30"
+    "add-silver-chain-price": "+€30",
+    "add-lovers-bracelet": "Add a Lovers bracelet",
+    "add-lovers-bracelet-price": "+€{{price}}",
+    "made-by": {
+      "title": "Made by Atelier Kleinod",
+      "name": "Lara-Anna Wagner EI",
+      "address": "122 Rue Amelot, 75011 Paris, France",
+      "email": "hello@kleinod-atelier.com"
+    }
   },
   "commission": {
     "title-1": "Bespoke Pieces",
@@ -271,7 +279,37 @@
       "title": "Our Insignia",
       "description": "In old German, a Kleinod was also the emblem worn on a knight's helmet. Our insignia carries that idea into the atelier: a quiet emblem for a small house of handmade jewelry."
     }
+  },
+  "withdrawal": {
+    "pre-title": "Customer rights",
+    "title": "Right of withdrawal",
+    "description": "You can withdraw from your purchase within 14 days of receiving your order. Bespoke and made-to-order pieces are excluded. After submitting, you'll receive a confirmation by email along with return instructions.",
+    "intro": "Please enter your details below. On the next step you will explicitly confirm the withdrawal before it is sent.",
+    "fields": {
+      "name": "Full name",
+      "email": "Email address",
+      "order-number": "Order number",
+      "order-number-placeholder": "e.g. 1042",
+      "details": "Items / notes (optional)",
+      "details-placeholder": "Which items should be withdrawn, if not the full order?"
+    },
+    "disclaimer": "Made-to-order or clearly personalized pieces may be excluded from the statutory right of withdrawal. See our",
+    "refund-policy-link": "Order and Returns policy",
+    "continue": "Continue to confirmation",
+    "confirm": {
+      "title": "Confirm your withdrawal",
+      "body": "Please check your details. Submitting this form will send your withdrawal declaration to Atelier Kleinod and email you a receipt confirmation.",
+      "checkbox": "I hereby withdraw from the contract for the order listed above.",
+      "back": "Back",
+      "submit": "Submit withdrawal",
+      "submitting": "Submitting…"
+    },
+    "success": {
+      "title": "Withdrawal received",
+      "body": "Your request was received under reference {{reference}}. A confirmation has been sent to your email address.",
+      "home": "Back to home"
+    },
+    "footer-link": "Withdrawal"
   }
-  
 }
 

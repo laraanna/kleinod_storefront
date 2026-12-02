@@ -25,6 +25,10 @@ declare global {
     PUBLIC_FACEBOOK_PIXEL_ID: string;
     KLAVIYO_API_KEY: string;
     KLAVIYO_LIST_ID: string;
+    /** Preferred: send withdrawal confirmation emails via Resend */
+    RESEND_API_KEY?: string;
+    RESEND_FROM_EMAIL?: string;
+    WITHDRAWAL_NOTIFY_EMAIL?: string;
     // declare additional Env parameter use in the fetch handler and Remix loader context here
   }
 }

@@ -66,13 +66,24 @@ export function Header({
     };
   }, []); // Empty array ensures this effect runs once on mount
   const [activeSubmenu, setActiveSubmenu] = useState<MenuItem | null>(null);
+  const {close, type: asideType} = useAside();
 
   return (
     <div className="header--wrapper">
       <header className={`header font-header ${activeSubmenu ? 'active' : ''}`}>
         <HeaderMenuMobileToggle />
-        {/* Link to home */}
-        <NavLink prefetch="intent" to="/" reloadDocument end>
+        {/* Always return to the top of the landing page */}
+        <NavLink
+          to="/"
+          end
+          reloadDocument
+          onClick={() => {
+            setActiveSubmenu(null);
+            if (asideType === 'mobile' || asideType === 'search') {
+              close();
+            }
+          }}
+        >
           <h1 className="header--logo">Kleinod</h1>
         </NavLink>
         {/* Menu */}
@@ -142,7 +153,6 @@ export function HeaderMenu({
   activeSubmenu: MenuItem | null;
 }) {
   const className = `header-menu-${viewport}`;
-  const {close} = useAside();
 
   // Handle submenu toggle
   if (!menu) return null;
@@ -237,28 +247,26 @@ export function HeaderMenu({
           <NavLink
             className="header-menu-link"
             end
-            onClick={(e) => {
-              setActiveSubmenu(null);
-              // e.stopPropagation();
-            }}
-            onTouchEnd={(e) => {
-              setActiveSubmenu(null);
-            }}
-            // prefetch="intent"
+            onClick={() => setActiveSubmenu?.(null)}
+            prefetch="intent"
             to={url}
           >
             {item.title}
           </NavLink>
 
           {/* Check if the title is "Shop" and render the categories */}
-          {item.title === 'Shop' && categories?.length > 0 && (
+          {item.title.toLowerCase() === 'shop' && categories?.length > 0 && (
             <div>
-              {renderSubmenuItems(categories, 'category', () =>
-                setActiveSubmenu(null),
-              )}
-              {renderSubmenuItems(collections, 'collection', () =>
-                setActiveSubmenu(null),
-              )}
+              <SubmenuItems
+                items={categories}
+                type="category"
+                onClose={() => setActiveSubmenu?.(null)}
+              />
+              <SubmenuItems
+                items={collections}
+                type="collection"
+                onClose={() => setActiveSubmenu?.(null)}
+              />
             </div>
           )}
         </div>
@@ -289,24 +297,28 @@ function submenuItemPath(type: string, id: string) {
   return `/collections/all?${type}=${id}`;
 }
 
-// Helper function to render submenu lists
-const renderSubmenuItems = (
-  items: Array<{id: string}>,
-  type: string,
-  onClose: () => void,
-) => {
+function SubmenuItems({
+  items,
+  type,
+  onClose,
+}: {
+  items: Array<{id: string}>;
+  type: string;
+  onClose: () => void;
+}) {
   const {t} = useTranslation();
   return (
     <div className="submenu-list">
-      <h3 className="submenu-list--title">{t(`collection-filter.general.${type}`)}</h3>
+      <h3 className="submenu-list--title">
+        {t(`collection-filter.general.${type}`)}
+      </h3>
       {items.map((item) => (
         <div key={item.id} className="submenu-item">
           <NavLink
             className="header-menu-link"
-            end
             prefetch="intent"
             to={submenuItemPath(type, item.id)}
-            onClick={() => onClose()}
+            onClick={onClose}
           >
             {type === 'category'
               ? t(`collection-filter.filters.categories.${item.id}`)
@@ -316,32 +328,7 @@ const renderSubmenuItems = (
       ))}
     </div>
   );
-};
-
-const renderMobileMenuSubMenuItems = (
-  items: Array<{id: string; name: string}>,
-  type: string,
-  onClose: () => void,
-) => {
-  return (
-    <div className="submenu-list">
-      <h3 className="submenu-list--title">{type}</h3>
-      {items.map((item) => (
-        <div key={item.id} className="submenu-item">
-          <NavLink
-            className="header-menu-link"
-            end
-            prefetch="intent"
-            to={submenuItemPath(type, item.id)}
-            onClick={() => onClose()}
-          >
-            {item.name}
-          </NavLink>
-        </div>
-      ))}
-    </div>
-  );
-};
+}
 
 export function Submenu({
   subItems,
@@ -353,8 +340,8 @@ export function Submenu({
   const {t} = useTranslation();
   return (
     <div className="submenu">
-      {renderSubmenuItems(categories, 'category', onClose)}
-      {renderSubmenuItems(collections, 'collection', onClose)}
+      <SubmenuItems items={categories} type="category" onClose={onClose} />
+      <SubmenuItems items={collections} type="collection" onClose={onClose} />
 
       <div className="submenu-list">
         <NavLink
@@ -362,7 +349,7 @@ export function Submenu({
           end
           prefetch="intent"
           to="/collections/all"
-          onClick={() => onClose()}
+          onClick={onClose}
         >
           {t('header.see-all')}
         </NavLink>

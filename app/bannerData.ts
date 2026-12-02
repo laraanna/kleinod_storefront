@@ -20,7 +20,7 @@ export const banner = [
 export const bannerSideImages = [
   {
     id: 'banner-side-1',
-    url: 'https://cdn.shopify.com/s/files/1/0808/9255/9695/files/NUGGETS_KLEINOD.jpg?v=1796160824',
+    url: 'https://cdn.shopify.com/s/files/1/0808/9255/9695/files/nuggets_overview_1.jpg?v=1796245251',
     alt: 'Atelier Kleinod',
     link: '/products/little-luck',
     title: 'Little Luck',

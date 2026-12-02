@@ -9,11 +9,14 @@ import {
   useOptimisticVariant,
   Image,
 } from '@shopify/hydrogen';
-import type {SelectedOption} from '@shopify/hydrogen/storefront-api-types';
+import type {
+  MoneyV2,
+  SelectedOption,
+} from '@shopify/hydrogen/storefront-api-types';
 import {getVariantUrl, useVariantUrl} from '~/lib/variants';
 import {ProductPrice} from '~/components/ProductPrice';
 import {ProductImage} from '~/components/ProductImage';
-import {ProductForm} from '~/components/ProductForm';
+import {ProductForm, type ProductAddon} from '~/components/ProductForm';
 import {AboutSection} from '~/components/AboutSection';
 import {NewsletterSection} from '~/components/NewsletterSection';
 import ImageSwiper from '~/components/ImageSwiper';
@@ -21,10 +24,10 @@ import useMediaQuery from '../helper/matchMedia';
 import {
   customEngraveID,
   littleLuckHandle,
+  loversBraceletHandle,
   silverChainHandle,
 } from '~/specialProductFeatures';
 import {useTranslation} from 'react-i18next';
-import type {SilverChainAddon} from '~/components/ProductForm';
 
 // export const meta: MetaFunction<typeof loader> = ({data}) => {
 //   return [{title: `Atelier Kleinod | ${data?.product.title ?? ''}`}];
@@ -139,6 +142,9 @@ async function loadCriticalData({
   }
 
   const firstVariant = product.variants.nodes[0];
+  const firstAvailableVariant =
+    product.selectedOrFirstAvailableVariant || firstVariant;
+  const selectedOptionsFromUrl = getSelectedProductOptions(request);
   const firstVariantIsDefault = Boolean(
     firstVariant.selectedOptions.find(
       (option: SelectedOption) =>
@@ -147,41 +153,43 @@ async function loadCriticalData({
   );
 
   if (firstVariantIsDefault) {
-    product.selectedVariant = firstVariant;
+    product.selectedVariant = firstAvailableVariant;
   } else {
-    // if no selected variant was returned from the selected options,
-    // we redirect to the first variant's url with it's selected options applied
+    // No variant matched URL options — go to the first in-stock variant
     if (!product.selectedVariant) {
-      throw redirectToFirstVariant({product, request});
+      throw redirectToFirstAvailableVariant({product, request});
+    }
+
+    // Landing without explicit options on a sold-out default — jump to in-stock
+    if (
+      !product.selectedVariant.availableForSale &&
+      selectedOptionsFromUrl.length === 0 &&
+      firstAvailableVariant?.availableForSale
+    ) {
+      throw redirectToFirstAvailableVariant({product, request});
     }
   }
 
-  let silverChain: SilverChainAddon = null;
+  let silverChain: ProductAddon = null;
+  let loversBracelet: ProductAddon = null;
   if (handle === littleLuckHandle) {
-    try {
-      const {product: chainProduct} = await storefront.query(
-        SILVER_CHAIN_PRODUCT_QUERY,
-        {variables: {handle: silverChainHandle}},
-      );
-      const chainVariant = chainProduct?.selectedOrFirstAvailableVariant;
-      if (chainVariant?.id) {
-        const image = chainVariant.image || chainProduct?.featuredImage;
-        silverChain = {
-          variantId: chainVariant.id,
-          price: chainVariant.price,
-          availableForSale: chainVariant.availableForSale,
-          title: chainProduct?.title || 'Silver Chain',
-          image: image
-            ? {
-                url: image.url,
-                altText: image.altText,
-              }
-            : null,
-        };
-      }
-    } catch (error) {
-      console.error('Error fetching silver chain add-on:', error);
-    }
+    const [chainResult, braceletResult] = await Promise.all([
+      storefront
+        .query(ADDON_PRODUCT_QUERY, {variables: {handle: silverChainHandle}})
+        .catch((error) => {
+          console.error('Error fetching silver chain add-on:', error);
+          return null;
+        }),
+      storefront
+        .query(ADDON_PRODUCT_QUERY, {variables: {handle: loversBraceletHandle}})
+        .catch((error) => {
+          console.error('Error fetching lovers bracelet add-on:', error);
+          return null;
+        }),
+    ]);
+
+    silverChain = toProductAddon(chainResult?.product, 'Silver Chain');
+    loversBracelet = toProductAddon(braceletResult?.product, 'Lovers Bracelet');
   }
 
   return {
@@ -189,6 +197,47 @@ async function loadCriticalData({
     materialData,
     recommendedProductsData,
     silverChain,
+    loversBracelet,
+  };
+}
+
+function toProductAddon(
+  addonProduct:
+    | {
+        title?: string | null;
+        featuredImage?: {
+          url: string;
+          altText?: string | null;
+        } | null;
+        selectedOrFirstAvailableVariant?: {
+          id: string;
+          availableForSale: boolean;
+          price: MoneyV2;
+          image?: {
+            url: string;
+            altText?: string | null;
+          } | null;
+        } | null;
+      }
+    | null
+    | undefined,
+  fallbackTitle: string,
+): ProductAddon {
+  const variant = addonProduct?.selectedOrFirstAvailableVariant;
+  if (!variant?.id) return null;
+
+  const image = variant.image || addonProduct?.featuredImage;
+  return {
+    variantId: variant.id,
+    price: variant.price,
+    availableForSale: variant.availableForSale,
+    title: addonProduct?.title || fallbackTitle,
+    image: image
+      ? {
+          url: image.url,
+          altText: image.altText,
+        }
+      : null,
   };
 }
 
@@ -218,7 +267,7 @@ function loadDeferredData({context, params}: LoaderFunctionArgs) {
   };
 }
 
-function redirectToFirstVariant({
+function redirectToFirstAvailableVariant({
   product,
   request,
 }: {
@@ -226,13 +275,14 @@ function redirectToFirstVariant({
   request: Request;
 }) {
   const url = new URL(request.url);
-  const firstVariant = product.variants.nodes[0];
+  const variant =
+    product.selectedOrFirstAvailableVariant || product.variants.nodes[0];
 
   return redirect(
     getVariantUrl({
       pathname: url.pathname,
       handle: product.handle,
-      selectedOptions: firstVariant.selectedOptions,
+      selectedOptions: variant.selectedOptions,
       searchParams: new URLSearchParams(url.search),
     }),
     {
@@ -242,8 +292,14 @@ function redirectToFirstVariant({
 }
 
 export default function Product() {
-  const {product, variants, materialData, recommendedProductsData, silverChain} =
-    useLoaderData<typeof loader>();
+  const {
+    product,
+    variants,
+    materialData,
+    recommendedProductsData,
+    silverChain,
+    loversBracelet,
+  } = useLoaderData<typeof loader>();
   const selectedVariant = useOptimisticVariant(
     product.selectedVariant,
     variants,
@@ -459,6 +515,7 @@ export default function Product() {
                 selectedVariant={selectedVariant}
                 variants={[]}
                 silverChain={silverChain}
+                loversBracelet={loversBracelet}
               />
             }
           >
@@ -472,6 +529,7 @@ export default function Product() {
                   selectedVariant={selectedVariant}
                   variants={data?.product?.variants.nodes || []}
                   silverChain={silverChain}
+                  loversBracelet={loversBracelet}
                 />
               )}
             </Await>
@@ -572,8 +630,8 @@ query($id: ID!, $language: LanguageCode) @inContext(language: $language) {
 }
 `;
 
-const SILVER_CHAIN_PRODUCT_QUERY = `#graphql
-  query SilverChainProduct(
+const ADDON_PRODUCT_QUERY = `#graphql
+  query AddonProduct(
     $country: CountryCode
     $language: LanguageCode
     $handle: String!
@@ -679,6 +737,9 @@ const PRODUCT_FRAGMENT = `#graphql
       values
     }
     selectedVariant: variantBySelectedOptions(selectedOptions: $selectedOptions, ignoreUnknownOptions: true, caseInsensitiveMatch: true) {
+      ...ProductVariant
+    }
+    selectedOrFirstAvailableVariant {
       ...ProductVariant
     }
     variants(first: 1) {

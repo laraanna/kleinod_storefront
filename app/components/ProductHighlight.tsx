@@ -67,7 +67,7 @@ export function ProductHighlight({
                   crop="center"
                   aspectRatio="4/5"
                   alt={image.altText || product.title}
-                  sizes="(min-width: 45em) 33vw, 40vw"
+                  sizes="(min-width: 45em) 33vw, 55vw"
                   loading="lazy"
                 />
               </Link>

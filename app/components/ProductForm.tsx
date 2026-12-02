@@ -13,7 +13,7 @@ import {littleLuckHandle} from '~/specialProductFeatures';
 import {useTranslation} from 'react-i18next';
 import type {MoneyV2} from '@shopify/hydrogen/storefront-api-types';
 
-export type SilverChainAddon = {
+export type ProductAddon = {
   variantId: string;
   price: MoneyV2;
   availableForSale: boolean;
@@ -21,40 +21,52 @@ export type SilverChainAddon = {
   image: {url: string; altText?: string | null} | null;
 } | null;
 
+/** @deprecated Use ProductAddon */
+export type SilverChainAddon = ProductAddon;
+
 export function ProductForm({
   product,
   selectedVariant,
   variants,
   silverChain,
+  loversBracelet,
 }: {
   product: ProductFragment;
   selectedVariant: ProductFragment['selectedVariant'];
   variants: Array<ProductVariantFragment>;
-  silverChain?: SilverChainAddon;
+  silverChain?: ProductAddon;
+  loversBracelet?: ProductAddon;
 }) {
   const {open} = useAside();
   const [wantsCustom, setWantsCustom] = useState(false);
   const [customDescription, setCustomDescription] = useState('');
   const [wantsSilverChain, setWantsSilverChain] = useState(false);
+  const [wantsLoversBracelet, setWantsLoversBracelet] = useState(false);
   const {t} = useTranslation();
 
-  const showSilverChain =
-    product.handle === littleLuckHandle && !!silverChain?.variantId;
+  const isLittleLuck = product.handle === littleLuckHandle;
+  const showSilverChain = isLittleLuck && !!silverChain?.variantId;
+  const showLoversBracelet = isLittleLuck && !!loversBracelet?.variantId;
   const chainAvailable = !!silverChain?.availableForSale;
+  const braceletAvailable = !!loversBracelet?.availableForSale;
   const showProductionDelay =
     product.productType?.toLowerCase() !== 'wedding' &&
     !product.tags?.includes('ready-to-ship');
 
+  const addonTotal =
+    (wantsSilverChain && chainAvailable && silverChain?.price
+      ? parseFloat(silverChain.price.amount)
+      : 0) +
+    (wantsLoversBracelet && braceletAvailable && loversBracelet?.price
+      ? parseFloat(loversBracelet.price.amount)
+      : 0);
+
   const displayPrice =
-    selectedVariant?.price &&
-    wantsSilverChain &&
-    chainAvailable &&
-    silverChain?.price
+    selectedVariant?.price && addonTotal > 0
       ? {
           ...selectedVariant.price,
           amount: (
-            parseFloat(selectedVariant.price.amount) +
-            parseFloat(silverChain.price.amount)
+            parseFloat(selectedVariant.price.amount) + addonTotal
           ).toFixed(2),
         }
       : selectedVariant?.price;
@@ -88,6 +100,22 @@ export function ProductForm({
               },
             ]
           : []),
+        ...(wantsLoversBracelet &&
+        braceletAvailable &&
+        loversBracelet?.variantId
+          ? [
+              {
+                merchandiseId: loversBracelet.variantId,
+                quantity: 1,
+                attributes: [
+                  {
+                    key: 'Added with',
+                    value: product.title,
+                  },
+                ],
+              },
+            ]
+          : []),
       ]
     : [];
 
@@ -102,41 +130,35 @@ export function ProductForm({
       </VariantSelector>
 
       {showSilverChain && silverChain && (
-        <button
-          type="button"
-          className={`product-addon${
-            wantsSilverChain && chainAvailable ? ' product-addon--selected' : ''
-          }${!chainAvailable ? ' product-addon--disabled' : ''}`}
-          disabled={!chainAvailable}
-          aria-pressed={wantsSilverChain && chainAvailable}
-          onClick={() => {
-            if (!chainAvailable) return;
-            setWantsSilverChain((prev) => !prev);
-          }}
-        >
-          {silverChain.image?.url && (
-            <span className="product-addon__image">
-              <Image
-                src={silverChain.image.url}
-                alt={silverChain.image.altText || silverChain.title}
-                width={72}
-                height={72}
-                crop="center"
-                className="h-full w-full object-cover"
-              />
-            </span>
-          )}
-          <span className="product-addon__text">
-            <span className="product-addon__label">
-              {t('product.add-silver-chain')}
-            </span>
-            <span className="product-addon__price">
-              {chainAvailable
-                ? t('product.add-silver-chain-price')
-                : t('product.sold-out')}
-            </span>
-          </span>
-        </button>
+        <ProductAddonButton
+          addon={silverChain}
+          selected={wantsSilverChain && chainAvailable}
+          available={chainAvailable}
+          label={t('product.add-silver-chain')}
+          priceLabel={
+            chainAvailable
+              ? t('product.add-silver-chain-price')
+              : t('product.sold-out')
+          }
+          onToggle={() => setWantsSilverChain((prev) => !prev)}
+        />
+      )}
+
+      {showLoversBracelet && loversBracelet && (
+        <ProductAddonButton
+          addon={loversBracelet}
+          selected={wantsLoversBracelet && braceletAvailable}
+          available={braceletAvailable}
+          label={t('product.add-lovers-bracelet')}
+          priceLabel={
+            braceletAvailable
+              ? t('product.add-lovers-bracelet-price', {
+                  price: formatEuro(loversBracelet.price.amount),
+                })
+              : t('product.sold-out')
+          }
+          onToggle={() => setWantsLoversBracelet((prev) => !prev)}
+        />
       )}
 
       {parseFloat(selectedVariant?.price?.amount ?? '0') === 0 ? (
@@ -178,6 +200,16 @@ export function ProductForm({
                         },
                       ]
                     : []),
+                  ...(wantsLoversBracelet && loversBracelet
+                    ? [
+                        {
+                          id: loversBracelet.variantId,
+                          name: 'Lovers Bracelet',
+                          quantity: 1,
+                          price: loversBracelet.price.amount,
+                        },
+                      ]
+                    : []),
                 ],
               });
             }
@@ -204,7 +236,74 @@ export function ProductForm({
           )}
         </AddToCartButton>
       )}
+
+      <details className="product-maker">
+        <summary className="product-maker__summary">
+          {t('product.made-by.title')}
+        </summary>
+        <div className="product-maker__content">
+          <p>{t('product.made-by.name')}</p>
+          <p>{t('product.made-by.address')}</p>
+          <a href="mailto:hello@kleinod-atelier.com">
+            {t('product.made-by.email')}
+          </a>
+        </div>
+      </details>
     </div>
+  );
+}
+
+function formatEuro(amount: string) {
+  const value = Number.parseFloat(amount);
+  if (Number.isNaN(value)) return amount;
+  return Number.isInteger(value) ? String(value) : value.toFixed(2);
+}
+
+function ProductAddonButton({
+  addon,
+  selected,
+  available,
+  label,
+  priceLabel,
+  onToggle,
+}: {
+  addon: NonNullable<ProductAddon>;
+  selected: boolean;
+  available: boolean;
+  label: string;
+  priceLabel: string;
+  onToggle: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      className={`product-addon${selected ? ' product-addon--selected' : ''}${
+        !available ? ' product-addon--disabled' : ''
+      }`}
+      disabled={!available}
+      aria-pressed={selected}
+      onClick={() => {
+        if (!available) return;
+        onToggle();
+      }}
+    >
+      {addon.image?.url && (
+        <span className="product-addon__image">
+          <Image
+            src={addon.image.url}
+            alt={addon.image.altText || addon.title}
+            width={72}
+            height={72}
+            crop="center"
+            className="h-full w-full object-cover"
+          />
+        </span>
+      )}
+      <span className="product-addon__text">
+        <span className="product-addon__label">{label}</span>
+        <span className="product-addon__price">{priceLabel}</span>
+      </span>
+    </button>
   );
 }
 
@@ -253,7 +352,6 @@ function ProductOptions({option}: {option: VariantOption}) {
           <h5 className="uppercase">+ Size Guide</h5>
         </button>
       )}
-      <br />
     </div>
   );
 }

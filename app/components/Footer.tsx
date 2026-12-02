@@ -6,6 +6,7 @@ import icon from '~/assets/logo-icon.svg';
 import {Image} from '@shopify/hydrogen';
 import useMediaQuery from '../helper/matchMedia';
 import {NewsletterFooter} from './NewsletterFooter';
+import {useTranslation} from 'react-i18next';
 
 interface FooterProps {
   footer: Promise<FooterQuery | null>;
@@ -52,6 +53,7 @@ function FooterMenu({
 }) {
   const trademark = <p className="trademark">Atelier Kleinod © 2025</p>;
   const isLargeScreen = useMediaQuery('(min-width: 45em)');
+  const {t} = useTranslation();
 
   if (!menu) return null;
 
@@ -109,6 +111,13 @@ function FooterMenu({
             </div>
           );
         })}
+        <div className="subitems-wrapper">
+          <div>
+            <NavLink end prefetch="intent" to="/withdrawal">
+              {t('withdrawal.footer-link')}
+            </NavLink>
+          </div>
+        </div>
         {isLargeScreen ? trademark : null}
         <div className="logo--wrapper">
           {!isLargeScreen && trademark}

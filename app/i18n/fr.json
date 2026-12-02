@@ -224,7 +224,15 @@
     "sold-out": "Rupture de stock",
     "you-might-also-like": "Vous aimerez aussi",
     "add-silver-chain": "Ajouter une chaîne en argent sterling",
-    "add-silver-chain-price": "+€30"
+    "add-silver-chain-price": "+€30",
+    "add-lovers-bracelet": "Ajouter un bracelet Lovers",
+    "add-lovers-bracelet-price": "+€{{price}}",
+    "made-by": {
+      "title": "Fabriqué par Atelier Kleinod",
+      "name": "Lara-Anna Wagner EI",
+      "address": "122 Rue Amelot, 75011 Paris, France",
+      "email": "hello@kleinod-atelier.com"
+    }
   },
   "commission": {
     "title-1": "Pièces sur-mesure",
@@ -268,5 +276,36 @@
       "title": "Notre Insigne",
       "description": "En vieux allemand, un Kleinod était aussi l'emblème porté sur le heaume d'un chevalier. Notre insigne prolonge cette idée dans l'atelier : un emblème discret pour une petite maison de joaillerie artisanale."
     }
+  },
+  "withdrawal": {
+    "pre-title": "Droits des consommateurs",
+    "title": "Droit de rétractation",
+    "description": "Vous pouvez vous rétracter de votre achat dans un délai de 14 jours à compter de la réception de votre commande. Les pièces sur mesure et fabriquées à la commande sont exclues. Après l'envoi, vous recevrez une confirmation par e-mail ainsi que les instructions de retour.",
+    "intro": "Veuillez saisir vos informations. À l'étape suivante, vous confirmerez explicitement la rétractation avant l'envoi.",
+    "fields": {
+      "name": "Nom complet",
+      "email": "Adresse e-mail",
+      "order-number": "Numéro de commande",
+      "order-number-placeholder": "ex. 1042",
+      "details": "Articles / notes (facultatif)",
+      "details-placeholder": "Quels articles doivent être concernés, si ce n'est pas toute la commande ?"
+    },
+    "disclaimer": "Les pièces sur mesure ou clairement personnalisées peuvent être exclues du droit légal de rétractation. Voir notre",
+    "refund-policy-link": "politique Commandes et retours",
+    "continue": "Continuer vers la confirmation",
+    "confirm": {
+      "title": "Confirmer votre rétractation",
+      "body": "Vérifiez vos informations. L'envoi de ce formulaire transmettra votre déclaration de rétractation à Atelier Kleinod et vous enverra une confirmation de réception par e-mail.",
+      "checkbox": "Je me rétracte par la présente du contrat relatif à la commande indiquée ci-dessus.",
+      "back": "Retour",
+      "submit": "Envoyer la rétractation",
+      "submitting": "Envoi…"
+    },
+    "success": {
+      "title": "Rétractation reçue",
+      "body": "Votre demande a été reçue sous la référence {{reference}}. Une confirmation a été envoyée à votre adresse e-mail.",
+      "home": "Retour à l'accueil"
+    },
+    "footer-link": "Rétractation"
   }
 }

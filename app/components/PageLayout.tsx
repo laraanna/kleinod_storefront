@@ -1,5 +1,5 @@
 import {Await} from '@remix-run/react';
-import {Suspense} from 'react';
+import {Suspense, useState} from 'react';
 import type {
   CartApiQueryFragment,
   FooterQuery,
@@ -87,6 +87,8 @@ function MobileMenuAside({
   header: PageLayoutProps['header'];
   publicStoreDomain: PageLayoutProps['publicStoreDomain'];
 }) {
+  const [activeSubmenu, setActiveSubmenu] = useState<any>(null);
+
   return (
     header.menu &&
     header.shop.primaryDomain?.url && (
@@ -96,8 +98,8 @@ function MobileMenuAside({
           viewport="mobile"
           primaryDomainUrl={header.shop.primaryDomain.url}
           publicStoreDomain={publicStoreDomain}
-          isActiveSubmenu={false}
-          setIsActiveSubmenu={() => {}}
+          activeSubmenu={activeSubmenu}
+          setActiveSubmenu={setActiveSubmenu}
         />
       </Aside>
     )

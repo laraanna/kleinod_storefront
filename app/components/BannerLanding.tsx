@@ -214,15 +214,12 @@ export function BannerLanding({
 
                 {index === 0 && image.title && (
                   <div className="cta-headers">
-                    <span className="uppercase text-sm">
+                    <p className="cta-headers-discover">
                       {t('general.discover')}
-                    </span>
-                    <p className="cta uppercase text-2xl">
+                    </p>
+                    <p className="cta-headers-title">
                       {image.title.split(' ').map((word) => (
-                        <span key={`${image.id}-${word}`}>
-                          {word}
-                          <br />
-                        </span>
+                        <span key={`${image.id}-${word}`}>{word}</span>
                       ))}
                     </p>
                   </div>

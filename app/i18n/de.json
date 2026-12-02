@@ -224,7 +224,15 @@
     "sold-out": "Ausverkauft",
     "you-might-also-like": "Mehr entdecken",
     "add-silver-chain": "Sterling-Silberkette hinzufügen",
-    "add-silver-chain-price": "+€30"
+    "add-silver-chain-price": "+€30",
+    "add-lovers-bracelet": "Lovers-Armband hinzufügen",
+    "add-lovers-bracelet-price": "+€{{price}}",
+    "made-by": {
+      "title": "Hergestellt von Atelier Kleinod",
+      "name": "Lara-Anna Wagner EI",
+      "address": "122 Rue Amelot, 75011 Paris, France",
+      "email": "hello@kleinod-atelier.com"
+    }
   },
   "commission": {
     "title-1": "Maßanfertigungen",
@@ -268,5 +276,36 @@
       "title": "Unser Insignum",
       "description": "Im Altdeutschen war ein Kleinod auch das Emblem am Helm eines Ritters. Unser Insignum trägt diesen Gedanken ins Atelier: ein stilles Zeichen für ein kleines Haus handgemachten Schmucks."
     }
+  },
+  "withdrawal": {
+    "pre-title": "Kundenrechte",
+    "title": "Widerrufsrecht",
+    "description": "Sie können innerhalb von 14 Tagen nach Erhalt Ihrer Bestellung vom Kauf zurücktreten. Maßgefertigte und auf Bestellung gefertigte Stücke sind ausgenommen. Nach dem Absenden erhalten Sie eine Bestätigung per E-Mail sowie Rücksendehinweise.",
+    "intro": "Bitte geben Sie Ihre Daten ein. Im nächsten Schritt bestätigen Sie den Widerruf ausdrücklich, bevor er gesendet wird.",
+    "fields": {
+      "name": "Vollständiger Name",
+      "email": "E-Mail-Adresse",
+      "order-number": "Bestellnummer",
+      "order-number-placeholder": "z. B. 1042",
+      "details": "Artikel / Anmerkungen (optional)",
+      "details-placeholder": "Welche Artikel sollen widerrufen werden, falls nicht die gesamte Bestellung?"
+    },
+    "disclaimer": "Maßgefertigte oder eindeutig personalisierte Stücke können vom gesetzlichen Widerrufsrecht ausgenommen sein. Siehe unsere",
+    "refund-policy-link": "Bestell- und Rückgaberichtlinie",
+    "continue": "Weiter zur Bestätigung",
+    "confirm": {
+      "title": "Widerruf bestätigen",
+      "body": "Bitte prüfen Sie Ihre Angaben. Mit dem Absenden senden Sie Ihre Widerrufserklärung an Atelier Kleinod und erhalten eine Empfangsbestätigung per E-Mail.",
+      "checkbox": "Hiermit widerrufe ich den Vertrag über die oben genannte Bestellung.",
+      "back": "Zurück",
+      "submit": "Widerruf absenden",
+      "submitting": "Wird gesendet…"
+    },
+    "success": {
+      "title": "Widerruf eingegangen",
+      "body": "Ihre Anfrage wurde unter der Referenz {{reference}} empfangen. Eine Bestätigung wurde an Ihre E-Mail-Adresse gesendet.",
+      "home": "Zur Startseite"
+    },
+    "footer-link": "Widerruf"
   }
 }

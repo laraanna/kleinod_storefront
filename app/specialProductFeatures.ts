@@ -1,6 +1,6 @@
 export const customEngraveID = '15433955770703'; // Evi Medaillon
 
-/** Little Luck product — shows optional silver chain add-on */
+/** Little Luck product — shows optional chain / bracelet add-ons */
 export const littleLuckHandle = 'little-luck';
 
 /**
@@ -8,6 +8,9 @@ export const littleLuckHandle = 'little-luck';
  * Kept published so it can be added from Little Luck, but hidden from catalog grids.
  */
 export const silverChainHandle = 'silver-chain';
+
+/** Lovers bracelet add-on shown on Little Luck */
+export const loversBraceletHandle = 'lovers-bracelet';
 
 /**
  * Catalog search exclusion: tag products with `hidden` in Shopify Admin
