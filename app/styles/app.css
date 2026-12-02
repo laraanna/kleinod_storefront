@@ -1380,6 +1380,18 @@ button[name="increase-quantity"] {
   margin-left: -6px;
 }
 
+.product-options-item--circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 2rem;
+  box-sizing: border-box;
+  text-align: center;
+  line-height: 1;
+}
+
 .product-form, .product-options-grid a{
   color: var(--color-white);
   opacity: 1;
@@ -2407,14 +2419,25 @@ div[role="button"] {
 }
 
 .policy a {
-  color: white;
-  text-decoration: none;
+  color: inherit;
+  text-decoration: underline;
   font-weight: 600;
 }
 
 .policy li {
   list-style-type: decimal;
-  list-style-position: inside
+  list-style-position: inside;
+}
+
+.policy .policy-list {
+  padding-left: 1.25rem;
+  margin: 0 0 1rem;
+}
+
+.policy .policy-list li {
+  list-style-type: disc;
+  list-style-position: outside;
+  margin-bottom: 0.35rem;
 }
 
 

@@ -277,6 +277,63 @@
       "description": "En vieux allemand, un Kleinod était aussi l'emblème porté sur le heaume d'un chevalier. Notre insigne prolonge cette idée dans l'atelier : un emblème discret pour une petite maison de joaillerie artisanale."
     }
   },
+  "legal-notices": {
+    "title": "Mentions légales",
+    "company": "Atelier Kleinod",
+    "owner": "Lara-Anna Wagner, entrepreneur individuel (EI)",
+    "address": "122 Rue Amelot, 75011 Paris, France",
+    "registry": "Immatriculée au Registre national des entreprises (RNE)",
+    "siren": "SIREN : 893 830 083 · SIRET : 893 830 083 00034",
+    "vat": "Numéro de TVA intracommunautaire : FR48893830083",
+    "vat-note": "TVA non applicable, art. 293 B du Code général des impôts",
+    "contact": "E-mail : <email>hello@kleinod-atelier.com</email> · Téléphone : <phone>+33 7 79 28 39 90</phone>",
+    "director": "Directrice de la publication : Lara-Anna Wagner",
+    "hosting": {
+      "title": "Hébergement",
+      "company": "Shopify International Limited",
+      "address": "Victoria Buildings, 2nd Floor, 1-2 Haddington Road, Dublin 4, D04 XN32, Irlande"
+    }
+  },
+  "order-and-returns": {
+    "title": "Commandes et retours",
+    "shipping": {
+      "title": "Livraison",
+      "p1": "Nous livrons en France, en Autriche, en Allemagne et aux Pays-Bas. Les frais de livraison sont de 15 € par commande et gratuits à partir de 300 €. Tous les colis sont assurés et nécessitent une signature à la livraison.",
+      "p2": "La livraison prend jusqu'à 7 jours. Les pièces fabriquées sur commande nécessitent 1 à 2 semaines de production supplémentaires.",
+      "p3": "Pour d'autres destinations, contactez-nous à <email>hello@kleinod-atelier.com</email>."
+    },
+    "withdrawal": {
+      "title": "Droit de rétractation",
+      "p1": "Vous pouvez vous rétracter de votre achat dans un délai de 14 jours à compter de la réception de votre commande, sans avoir à motiver votre décision. Pour ce faire, utilisez notre <formLink>formulaire de rétractation</formLink> ou écrivez-nous à <email>hello@kleinod-atelier.com</email>. Vous recevrez une confirmation par e-mail ainsi que les instructions pour renvoyer votre pièce.",
+      "p2": "Veuillez renvoyer la pièce dans les 14 jours suivant votre rétractation. Les frais de retour sont à votre charge. Nous recommandons un envoi suivi et assuré.",
+      "p3": "Nous rembourserons le montant total payé, y compris les frais de livraison standard d'origine, dans les 14 jours suivant la réception de votre rétractation, via votre mode de paiement d'origine. Nous pouvons attendre le retour de la pièce chez nous.",
+      "p4": "Vous n'êtes responsable que de la dépréciation de la pièce résultant de manipulations autres que celles nécessaires pour l'examiner."
+    },
+    "exclusions": {
+      "title": "Exclusions",
+      "intro": "Le droit de rétractation ne s'applique pas aux :",
+      "items": [
+        "pièces fabriquées selon vos spécifications ou personnalisées, telles que les commandes sur mesure ou les gravures",
+        "boucles d'oreilles livrées scellées pour des raisons d'hygiène, une fois le sceau brisé"
+      ]
+    },
+    "exchanges": {
+      "title": "Échanges",
+      "p1": "Nous n'offrons pas d'échange direct. Veuillez vous rétracter de votre achat et passer une nouvelle commande."
+    },
+    "damaged": {
+      "title": "Articles endommagés ou incorrects",
+      "p1": "Veuillez inspecter votre commande à l'arrivée et nous contacter immédiatement si une pièce est défectueuse, endommagée ou ne correspond pas à votre commande."
+    },
+    "guarantees": {
+      "title": "Garanties légales",
+      "p1": "Toutes les pièces sont couvertes par la garantie légale de conformité (2 ans à compter de la livraison) et la garantie contre les vices cachés."
+    },
+    "questions": {
+      "title": "Questions",
+      "p1": "Pour toute question, contactez-nous à <email>hello@kleinod-atelier.com</email>."
+    }
+  },
   "withdrawal": {
     "pre-title": "Droits des consommateurs",
     "title": "Droit de rétractation",

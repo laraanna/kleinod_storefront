@@ -102,6 +102,54 @@ async function loadCriticalData({
     console.error('Error fetching relatedProducts data:', error);
   }
 
+  // Shopify recommendations can be empty for newer products — fall back to
+  // other catalog products so the "You might also like" section still shows.
+  if (!recommendedProductsData.length) {
+    try {
+      const fallback = await storefront.query(FALLBACK_PRODUCTS_QUERY, {
+        variables: {first: 8},
+      });
+      recommendedProductsData = (fallback?.products?.nodes || [])
+        .filter((node: {id: string}) => node.id !== product.id)
+        .slice(0, 3)
+        .map((node: {
+          id: string;
+          title: string;
+          handle: string;
+          priceRange: unknown;
+          featuredImage?: {
+            url: string;
+            altText?: string | null;
+            id?: string;
+            width?: number | null;
+            height?: number | null;
+          } | null;
+        }) => ({
+          id: node.id,
+          title: node.title,
+          handle: node.handle,
+          priceRange: node.priceRange,
+          images: {
+            edges: node.featuredImage
+              ? [
+                  {
+                    node: {
+                      url: node.featuredImage.url,
+                      altText: node.featuredImage.altText,
+                      id: node.featuredImage.id,
+                      width: node.featuredImage.width,
+                      height: node.featuredImage.height,
+                    },
+                  },
+                ]
+              : [],
+          },
+        }));
+    } catch (error) {
+      console.error('Error fetching fallback related products:', error);
+    }
+  }
+
   // Extract metafield value and parse it to get the IDs
   let materialIds = [];
   if (product.metafield?.value) {
@@ -814,6 +862,31 @@ query productRecommendations($productId: ID!) {
             width
             height
           }
+        }
+      }
+    }
+  }
+` as const;
+
+const FALLBACK_PRODUCTS_QUERY = `#graphql
+  query FallbackRelatedProducts($first: Int!) {
+    products(first: $first, sortKey: BEST_SELLING) {
+      nodes {
+        id
+        title
+        handle
+        priceRange {
+          minVariantPrice {
+            amount
+            currencyCode
+          }
+        }
+        featuredImage {
+          url
+          altText
+          id
+          width
+          height
         }
       }
     }

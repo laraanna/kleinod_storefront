@@ -280,6 +280,63 @@
       "description": "In old German, a Kleinod was also the emblem worn on a knight's helmet. Our insignia carries that idea into the atelier: a quiet emblem for a small house of handmade jewelry."
     }
   },
+  "legal-notices": {
+    "title": "Legal Notices",
+    "company": "Atelier Kleinod",
+    "owner": "Lara-Anna Wagner, entrepreneur individuel (EI)",
+    "address": "122 Rue Amelot, 75011 Paris, France",
+    "registry": "Registered in the Registre national des entreprises (RNE)",
+    "siren": "SIREN: 893 830 083 · SIRET: 893 830 083 00034",
+    "vat": "Intra-community VAT number: FR48893830083",
+    "vat-note": "VAT not applicable, art. 293 B of the French Tax Code",
+    "contact": "Email: <email>hello@kleinod-atelier.com</email> · Phone: <phone>+33 7 79 28 39 90</phone>",
+    "director": "Publishing director: Lara-Anna Wagner",
+    "hosting": {
+      "title": "Hosting",
+      "company": "Shopify International Limited",
+      "address": "Victoria Buildings, 2nd Floor, 1-2 Haddington Road, Dublin 4, D04 XN32, Ireland"
+    }
+  },
+  "order-and-returns": {
+    "title": "Order and Returns",
+    "shipping": {
+      "title": "Shipping",
+      "p1": "We ship to France, Austria, Germany and the Netherlands. Shipping is €15 per order and free for orders from €300. All parcels are insured and require a signature upon delivery.",
+      "p2": "Delivery takes up to 7 days. Pieces made to order require an additional 1 to 2 weeks of production time.",
+      "p3": "For other destinations, please contact us at <email>hello@kleinod-atelier.com</email>."
+    },
+    "withdrawal": {
+      "title": "Right of withdrawal",
+      "p1": "You may withdraw from your purchase within 14 days of receiving your order, without giving a reason. To do so, use our <formLink>withdrawal form</formLink> or email us at <email>hello@kleinod-atelier.com</email>. You will receive a confirmation by email and instructions for returning your piece.",
+      "p2": "Please return the piece within 14 days of your withdrawal. Return shipping costs are your responsibility. We recommend a tracked and insured service.",
+      "p3": "We will refund the full amount paid, including the original standard shipping cost, within 14 days of receiving your withdrawal, using your original payment method. We may wait until the piece has arrived back with us.",
+      "p4": "You are only liable for any loss in value caused by handling the piece beyond what is necessary to examine it."
+    },
+    "exclusions": {
+      "title": "Exclusions",
+      "intro": "The right of withdrawal does not apply to:",
+      "items": [
+        "pieces made to your specifications or personalized, such as bespoke commissions or engravings",
+        "earrings delivered sealed for hygiene reasons, once the seal has been broken"
+      ]
+    },
+    "exchanges": {
+      "title": "Exchanges",
+      "p1": "We do not offer direct exchanges. Please withdraw from your purchase and place a new order."
+    },
+    "damaged": {
+      "title": "Damaged or incorrect items",
+      "p1": "Please inspect your order on arrival and contact us right away if a piece is defective, damaged or not what you ordered."
+    },
+    "guarantees": {
+      "title": "Legal guarantees",
+      "p1": "All pieces are covered by the legal guarantee of conformity (2 years from delivery) and the guarantee against hidden defects."
+    },
+    "questions": {
+      "title": "Questions",
+      "p1": "If you have any questions, please reach out to us at <email>hello@kleinod-atelier.com</email>."
+    }
+  },
   "withdrawal": {
     "pre-title": "Customer rights",
     "title": "Right of withdrawal",

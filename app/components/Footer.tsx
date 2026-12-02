@@ -51,7 +51,9 @@ function FooterMenu({
   primaryDomainUrl: FooterProps['header']['shop']['primaryDomain']['url'];
   publicStoreDomain: string;
 }) {
-  const trademark = <p className="trademark">Atelier Kleinod © 2025</p>;
+  const trademark = (
+    <p className="trademark">© {new Date().getFullYear()} Atelier Kleinod</p>
+  );
   const isLargeScreen = useMediaQuery('(min-width: 45em)');
   const {t} = useTranslation();
 
@@ -124,7 +126,6 @@ function FooterMenu({
           <Image src={icon} width="65px" height="65px" />
         </div>
       </div>
-      {/* <p>Atelier Kleinod © 2025</p> */}
     </nav>
   );
 }

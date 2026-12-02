@@ -277,6 +277,63 @@
       "description": "Im Altdeutschen war ein Kleinod auch das Emblem am Helm eines Ritters. Unser Insignum trägt diesen Gedanken ins Atelier: ein stilles Zeichen für ein kleines Haus handgemachten Schmucks."
     }
   },
+  "legal-notices": {
+    "title": "Rechtliche Hinweise",
+    "company": "Atelier Kleinod",
+    "owner": "Lara-Anna Wagner, entrepreneur individuel (EI)",
+    "address": "122 Rue Amelot, 75011 Paris, Frankreich",
+    "registry": "Eingetragen im Registre national des entreprises (RNE)",
+    "siren": "SIREN: 893 830 083 · SIRET: 893 830 083 00034",
+    "vat": "Umsatzsteuer-Identifikationsnummer: FR48893830083",
+    "vat-note": "Mehrwertsteuer nicht anwendbar, Art. 293 B des französischen Steuergesetzbuchs",
+    "contact": "E-Mail: <email>hello@kleinod-atelier.com</email> · Telefon: <phone>+33 7 79 28 39 90</phone>",
+    "director": "Verantwortliche Herausgeberin: Lara-Anna Wagner",
+    "hosting": {
+      "title": "Hosting",
+      "company": "Shopify International Limited",
+      "address": "Victoria Buildings, 2nd Floor, 1-2 Haddington Road, Dublin 4, D04 XN32, Irland"
+    }
+  },
+  "order-and-returns": {
+    "title": "Bestellungen und Rückgaben",
+    "shipping": {
+      "title": "Versand",
+      "p1": "Wir versenden nach Frankreich, Österreich, Deutschland und in die Niederlande. Die Versandkosten betragen €15 pro Bestellung und sind ab €300 kostenlos. Alle Sendungen sind versichert und erfordern eine Unterschrift bei der Zustellung.",
+      "p2": "Die Lieferung dauert bis zu 7 Tage. Auf Bestellung gefertigte Stücke benötigen zusätzlich 1 bis 2 Wochen Produktionszeit.",
+      "p3": "Für andere Ziele kontaktieren Sie uns bitte unter <email>hello@kleinod-atelier.com</email>."
+    },
+    "withdrawal": {
+      "title": "Widerrufsrecht",
+      "p1": "Sie können innerhalb von 14 Tagen nach Erhalt Ihrer Bestellung ohne Angabe von Gründen vom Kauf zurücktreten. Nutzen Sie dazu unser <formLink>Widerrufsformular</formLink> oder schreiben Sie uns an <email>hello@kleinod-atelier.com</email>. Sie erhalten eine Bestätigung per E-Mail sowie Hinweise zur Rücksendung Ihres Stücks.",
+      "p2": "Bitte senden Sie das Stück innerhalb von 14 Tagen nach Ihrem Widerruf zurück. Die Rücksendekosten tragen Sie. Wir empfehlen einen nachverfolgbaren und versicherten Versand.",
+      "p3": "Wir erstatten den vollständigen gezahlten Betrag, einschließlich der ursprünglichen Standardversandkosten, innerhalb von 14 Tagen nach Eingang Ihres Widerrufs über Ihre ursprüngliche Zahlungsmethode. Wir können die Erstattung zurückhalten, bis das Stück bei uns eingetroffen ist.",
+      "p4": "Sie haften nur für einen Wertverlust, der durch eine über das zur Prüfung notwendige Maß hinausgehende Handhabung des Stücks entsteht."
+    },
+    "exclusions": {
+      "title": "Ausnahmen",
+      "intro": "Das Widerrufsrecht gilt nicht für:",
+      "items": [
+        "nach Ihren Vorgaben gefertigte oder personalisierte Stücke, etwa Maßanfertigungen oder Gravuren",
+        "aus Hygienegründen versiegelt gelieferte Ohrringe, sobald das Siegel gebrochen wurde"
+      ]
+    },
+    "exchanges": {
+      "title": "Umtausch",
+      "p1": "Einen direkten Umtausch bieten wir nicht an. Bitte widerrufen Sie Ihren Kauf und geben Sie eine neue Bestellung auf."
+    },
+    "damaged": {
+      "title": "Beschädigte oder falsche Artikel",
+      "p1": "Bitte prüfen Sie Ihre Bestellung bei Erhalt und kontaktieren Sie uns umgehend, wenn ein Stück mangelhaft, beschädigt oder nicht dem Bestellten entspricht."
+    },
+    "guarantees": {
+      "title": "Gesetzliche Garantien",
+      "p1": "Alle Stücke unterliegen der gesetzlichen Gewährleistung der Vertragsmäßigkeit (2 Jahre ab Lieferung) sowie der Garantie gegen versteckte Mängel."
+    },
+    "questions": {
+      "title": "Fragen",
+      "p1": "Bei Fragen erreichen Sie uns unter <email>hello@kleinod-atelier.com</email>."
+    }
+  },
   "withdrawal": {
     "pre-title": "Kundenrechte",
     "title": "Widerrufsrecht",

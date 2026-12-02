@@ -307,6 +307,11 @@ function ProductAddonButton({
   );
 }
 
+function isCircularOption(name: string) {
+  const normalized = name.toLowerCase();
+  return normalized === 'ring size' || normalized === 'nugget no.';
+}
+
 function ProductOptions({option}: {option: VariantOption}) {
   const {open} = useAside();
   return (
@@ -314,18 +319,20 @@ function ProductOptions({option}: {option: VariantOption}) {
       <h5 className="uppercase">{option.name}</h5>
       <div className="product-options-grid">
         {option.values.map(({value, isAvailable, isActive, to}) => {
+          const circular = isCircularOption(option.name);
           return (
             <Link
-              className="product-options-item"
+              className={`product-options-item${
+                circular ? ' product-options-item--circle' : ''
+              }`}
               key={option.name + value}
               prefetch="intent"
               preventScrollReset
               replace
               to={to}
               style={{
-                borderRadius:
-                  option.name.toLowerCase() == 'ring size' ? '50%' : '5px',
-                padding: '3px 6px',
+                borderRadius: circular ? '50%' : '5px',
+                padding: circular ? 0 : '3px 6px',
                 border: isActive
                   ? '1px solid var(--product-option-border, white)'
                   : '1px solid transparent',
